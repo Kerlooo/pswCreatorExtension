@@ -51,6 +51,27 @@ export const MESSAGES = {
   strength4: ["Fortissima", "Very strong"],
   strengthBits: ["$1 ($2 bit)", "$1 ($2 bits)"],
 
+  optionsTitle: ["Impostazioni di Psw Creator", "Psw Creator settings"],
+  openOptions: ["Impostazioni", "Settings"],
+  sectionGeneral: ["Generale", "General"],
+  clipboardClear: ["Svuota gli appunti dopo", "Clear clipboard after"],
+  clipboardClearHint: [
+    "Solo se contengono ancora la password copiata",
+    "Only if it still contains the copied password",
+  ],
+  never: ["Mai", "Never"],
+  sec30: ["30 secondi", "30 seconds"],
+  sec60: ["1 minuto", "1 minute"],
+  sec120: ["2 minuti", "2 minutes"],
+  sec300: ["5 minuti", "5 minutes"],
+  sectionShortcuts: ["Scorciatoie da tastiera", "Keyboard shortcuts"],
+  editShortcuts: ["Modifica scorciatoie", "Edit shortcuts"],
+  shortcutNotSet: ["Non impostata", "Not set"],
+  shortcutsHintFirefox: [
+    "Per modificarle: Componenti aggiuntivi > icona ingranaggio > Gestisci scorciatoie.",
+    "To change them: Add-ons > gear icon > Manage Extension Shortcuts.",
+  ],
+
   errLength: ["La lunghezza deve essere tra $1 e $2", "Length must be between $1 and $2"],
   errNoCharset: ["Seleziona almeno un set di caratteri", "Select at least one character set"],
 };

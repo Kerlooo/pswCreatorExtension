@@ -145,6 +145,10 @@ async function init() {
     onSettingsChange();
   });
   el.regenerate.addEventListener("click", generate);
+  $("open-options").addEventListener("click", () => {
+    chrome.runtime.openOptionsPage();
+    window.close();
+  });
   el.copy.addEventListener("click", copy);
   el.password.addEventListener("focus", selectValue);
 }

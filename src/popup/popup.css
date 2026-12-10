@@ -5,6 +5,9 @@ body { width: 320px; }
 main { padding: 16px; display: grid; gap: 12px; }
 
 .output { display: flex; gap: 8px; }
+.topbar { display: flex; gap: 8px; }
+.topbar .segmented { flex: 1; }
+.ghost { border-color: transparent; background: transparent; color: var(--muted); }
 
 .password {
   flex: 1;

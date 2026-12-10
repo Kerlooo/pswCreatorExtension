@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="optionsTitle"></title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../../icons/icon-48.png" alt="" width="32" height="32">
+      <h1 data-i18n="optionsTitle"></h1>
+    </header>
+
+    <section class="card" id="general">
+      <h2 data-i18n="sectionGeneral"></h2>
+      <label class="row">
+        <span>
+          <span data-i18n="clipboardClear"></span>
+          <small class="muted" data-i18n="clipboardClearHint"></small>
+        </span>
+        <select data-bind="clipboardClearSeconds" data-type="number">
+          <option value="0" data-i18n="never"></option>
+          <option value="30" data-i18n="sec30"></option>
+          <option value="60" data-i18n="sec60"></option>
+          <option value="120" data-i18n="sec120"></option>
+          <option value="300" data-i18n="sec300"></option>
+        </select>
+      </label>
+    </section>
+
+    <section class="card" id="shortcuts">
+      <h2 data-i18n="sectionShortcuts"></h2>
+      <ul id="shortcut-list" class="list"></ul>
+      <button type="button" id="edit-shortcuts" data-i18n="editShortcuts"></button>
+      <p id="shortcuts-hint" class="muted" data-i18n="shortcutsHintFirefox" hidden></p>
+    </section>
+
+    <footer class="muted">
+      Psw Creator <span id="version"></span>
+    </footer>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

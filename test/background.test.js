@@ -25,6 +25,7 @@ globalThis.chrome = {
   i18n: { getMessage: (key) => key },
   runtime: {
     onInstalled: on("installed"),
+    onStartup: on("startup"),
     onMessage: on("message"),
     sendMessage: async (msg) => {
       if (msg.target !== "offscreen") return undefined;
@@ -72,6 +73,11 @@ test("crea il menu contestuale all'installazione", () => {
   assert.equal(state.menus.length, 1);
   assert.deepEqual(state.menus[0].contexts, ["editable"]);
   assert.equal(state.menus[0].title, "menuFill");
+});
+
+test("ricrea il menu all'avvio del browser", () => {
+  listeners.startup();
+  assert.equal(state.menus.length, 1);
 });
 
 test("il menu inserisce una password nel campo", async () => {
@@ -140,4 +146,20 @@ test("usa la modalità salvata", async () => {
   state.local.settings = { mode: "pin", pin: { length: 8 } };
   await listeners.command("copy-password");
   assert.match(state.clipboard, /^\d{8}$/);
+});
+
+test("menu con impostazioni non valide mostra un errore", async () => {
+  state.local.settings = { password: { lower: false, upper: false, digits: false, symbols: false } };
+  const before = state.injected.length;
+  await listeners.menuClicked({ menuItemId: "fill-password" }, { id: 1 });
+  assert.equal(state.injected.length, before);
+  assert.equal(state.badge.at(-1), "!");
+});
+
+test("menu senza campo attivo mostra un errore", async () => {
+  state.local.settings = {};
+  state.fillResult = false;
+  await listeners.menuClicked({ menuItemId: "fill-password" }, { id: 1 });
+  assert.equal(state.badge.at(-1), "!");
+  state.fillResult = true;
 });

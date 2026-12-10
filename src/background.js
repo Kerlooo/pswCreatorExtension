@@ -8,7 +8,7 @@ import { recordHistory } from "./lib/history.js";
 
 const MENU_FILL = "fill-password";
 
-chrome.runtime.onInstalled.addListener(() => {
+function createMenus() {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: MENU_FILL,
@@ -16,22 +16,29 @@ chrome.runtime.onInstalled.addListener(() => {
       contexts: ["editable"],
     });
   });
-});
+}
+
+// Anche all'avvio del browser, per sicurezza su Firefox dove la persistenza
+// dei menu delle event page non è garantita.
+chrome.runtime.onInstalled.addListener(createMenus);
+chrome.runtime.onStartup?.addListener(createMenus);
 
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   if (info.menuItemId !== MENU_FILL || tab?.id === undefined) return;
   const settings = await loadSettings();
-  const { value } = generate(settings);
   try {
+    const { value } = generate(settings);
     const [injection] = await chrome.scripting.executeScript({
       target: { tabId: tab.id, frameIds: [info.frameId ?? 0] },
       func: fillField,
       args: [value],
     });
-    if (injection?.result) await recordHistory(settings, value, "fill");
+    if (!injection?.result) throw new Error("nessun campo modificabile attivo");
+    await recordHistory(settings, value, "fill");
   } catch (err) {
-    // Pagine protette (store, pagine interne del browser) non accettano script.
+    // Impostazioni non valide, pagine protette (store, pagine interne) o iframe di altri siti.
     console.warn("inserimento non riuscito:", err);
+    flashBadge("!", "#d64545");
   }
 });
 

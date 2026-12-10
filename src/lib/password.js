@@ -1,4 +1,5 @@
 import { randomInt, pick, shuffle } from "./random.js";
+import { GeneratorError } from "./errors.js";
 
 export const CHARSETS = {
   lower: "abcdefghijklmnopqrstuvwxyz",
@@ -34,11 +35,11 @@ export function generatePassword(opts = {}) {
   const options = { ...DEFAULT_OPTIONS, ...opts };
   const length = Math.trunc(options.length);
   if (!(length >= MIN_LENGTH && length <= MAX_LENGTH)) {
-    throw new RangeError(`lunghezza deve essere tra ${MIN_LENGTH} e ${MAX_LENGTH}`);
+    throw new GeneratorError("errLength", `lunghezza deve essere tra ${MIN_LENGTH} e ${MAX_LENGTH}`);
   }
   const sets = activeSets(options);
   if (sets.length === 0) {
-    throw new Error("seleziona almeno un set di caratteri");
+    throw new GeneratorError("errNoCharset", "seleziona almeno un set di caratteri");
   }
   const pool = sets.join("");
 

@@ -33,13 +33,14 @@ test("lunghezza rispettata", () => {
 });
 
 test("lunghezza fuori range genera errore", () => {
-  assert.throws(() => generatePassword({ length: 3 }), RangeError);
-  assert.throws(() => generatePassword({ length: 129 }), RangeError);
+  assert.throws(() => generatePassword({ length: 3 }), { code: "errLength" });
+  assert.throws(() => generatePassword({ length: 129 }), { code: "errLength" });
 });
 
 test("nessun set selezionato genera errore", () => {
   assert.throws(() =>
-    generatePassword({ lower: false, upper: false, digits: false, symbols: false })
+    generatePassword({ lower: false, upper: false, digits: false, symbols: false }),
+    { code: "errNoCharset" }
   );
 });
 

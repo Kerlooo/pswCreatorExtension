@@ -7,8 +7,18 @@
   "author": "kerlo",
   "permissions": [
     "storage",
-    "clipboardWrite"
+    "clipboardWrite",
+    "contextMenus",
+    "scripting",
+    "activeTab"
   ],
+  "background": {
+    "service_worker": "src/background.js",
+    "scripts": [
+      "src/background.js"
+    ],
+    "type": "module"
+  },
   "action": {
     "default_popup": "src/popup/popup.html",
     "default_title": "__MSG_actionTitle__",

@@ -1,26 +1,23 @@
-import { strengthLevel, MIN_LENGTH, MAX_LENGTH } from "../lib/password.js";
+import { strengthLevel } from "../lib/password.js";
 import { initI18n, applyI18n, t } from "../lib/i18n.js";
 import { generate as generateValue } from "../lib/generate.js";
 import { loadSettings, saveSettings } from "../lib/settings.js";
+import { bindForm, writeForm } from "./bind.js";
 
 const STRENGTH_COLORS = ["--s0", "--s1", "--s2", "--s3", "--s4"];
-const CHECKBOXES = ["upper", "lower", "digits", "symbols", "excludeAmbiguous"];
 
 const $ = (id) => document.getElementById(id);
 const el = {
+  modes: $("modes"),
   password: $("password"),
   regenerate: $("regenerate"),
   copy: $("copy"),
-  length: $("length"),
-  lengthValue: $("length-value"),
   strengthFill: $("strength-fill"),
   strengthLabel: $("strength-label"),
   error: $("error"),
-  presets: $("presets"),
 };
 
 let settings;
-let options;
 let current = "";
 
 // Divide il testo in gruppi di caratteri dello stesso tipo, colorati via CSS.
@@ -61,22 +58,13 @@ function selectValue() {
   selection.addRange(range);
 }
 
-function renderPresets() {
-  for (const b of el.presets.querySelectorAll("button")) {
-    b.setAttribute("aria-pressed", String(Number(b.dataset.length) === options.length));
+function renderMode() {
+  for (const tab of el.modes.querySelectorAll("[data-mode]")) {
+    tab.setAttribute("aria-selected", String(tab.dataset.mode === settings.mode));
   }
-}
-
-function readForm() {
-  options.length = Number(el.length.value);
-  for (const id of CHECKBOXES) options[id] = $(id).checked;
-}
-
-function writeForm() {
-  el.length.value = options.length;
-  el.lengthValue.textContent = options.length;
-  for (const id of CHECKBOXES) $(id).checked = options[id];
-  renderPresets();
+  for (const section of document.querySelectorAll("[data-section]")) {
+    section.hidden = section.dataset.section !== settings.mode;
+  }
 }
 
 function renderStrength(bits) {
@@ -91,17 +79,16 @@ function generate() {
   try {
     const result = generateValue(settings);
     current = result.value;
-    renderValue(current);
     bits = result.bits;
     el.error.hidden = true;
     el.copy.disabled = false;
   } catch (err) {
     current = "";
-    renderValue("");
-    el.error.textContent = err.code ? t(err.code, MIN_LENGTH, MAX_LENGTH) : err.message;
+    el.error.textContent = err.code ? t(err.code, ...(err.params ?? [])) : err.message;
     el.error.hidden = false;
     el.copy.disabled = true;
   }
+  renderValue(current);
   el.copy.textContent = t("copy");
   renderStrength(bits);
 }
@@ -127,10 +114,7 @@ async function copy() {
   }
 }
 
-function onChange() {
-  readForm();
-  el.lengthValue.textContent = options.length;
-  renderPresets();
+function onSettingsChange() {
   saveSettings(settings);
   generate();
 }
@@ -139,21 +123,24 @@ async function init() {
   await initI18n();
   applyI18n();
   settings = await loadSettings();
-  options = settings.password;
-  writeForm();
+  const mode = new URLSearchParams(location.search).get("mode");
+  if (mode) settings.mode = mode;
+
+  writeForm(document, settings);
+  renderMode();
   generate();
 
-  el.length.addEventListener("input", onChange);
-  for (const id of CHECKBOXES) $(id).addEventListener("change", onChange);
+  bindForm(document, settings, onSettingsChange);
+  el.modes.addEventListener("click", (event) => {
+    const mode = event.target.closest("[data-mode]")?.dataset.mode;
+    if (!mode || mode === settings.mode) return;
+    settings.mode = mode;
+    renderMode();
+    onSettingsChange();
+  });
   el.regenerate.addEventListener("click", generate);
   el.copy.addEventListener("click", copy);
   el.password.addEventListener("focus", selectValue);
-  el.presets.addEventListener("click", (event) => {
-    const length = event.target.closest("button")?.dataset.length;
-    if (!length) return;
-    el.length.value = length;
-    onChange();
-  });
 }
 
 init();

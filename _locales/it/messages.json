@@ -20,6 +20,73 @@
   "menuFill": {
     "message": "Genera password qui"
   },
+  "modePassword": {
+    "message": "Password"
+  },
+  "modePassphrase": {
+    "message": "Passphrase"
+  },
+  "modePin": {
+    "message": "PIN"
+  },
+  "words": {
+    "message": "Parole"
+  },
+  "separator": {
+    "message": "Separatore"
+  },
+  "sepDash": {
+    "message": "Trattino (-)"
+  },
+  "sepSpace": {
+    "message": "Spazio"
+  },
+  "sepDot": {
+    "message": "Punto (.)"
+  },
+  "sepUnderscore": {
+    "message": "Underscore (_)"
+  },
+  "sepNone": {
+    "message": "Nessuno"
+  },
+  "language": {
+    "message": "Lingua delle parole"
+  },
+  "langAuto": {
+    "message": "Come il browser"
+  },
+  "capitalize": {
+    "message": "Iniziali maiuscole"
+  },
+  "addNumber": {
+    "message": "Aggiungi un numero"
+  },
+  "digitsCount": {
+    "message": "Cifre"
+  },
+  "errWords": {
+    "message": "Il numero di parole deve essere tra $P1$ e $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errPinLength": {
+    "message": "Il PIN deve avere tra $P1$ e $P2$ cifre",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
   "passwordLabel": {
     "message": "Password generata"
   },

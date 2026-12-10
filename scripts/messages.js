@@ -29,6 +29,13 @@ export const MESSAGES = {
   errWords: ["Il numero di parole deve essere tra $1 e $2", "Number of words must be between $1 and $2"],
   errPinLength: ["Il PIN deve avere tra $1 e $2 cifre", "PIN must have between $1 and $2 digits"],
 
+  profile: ["Profilo", "Profile"],
+  profileCustom: ["Personalizzato", "Custom"],
+  profileSave: ["Salva come profilo", "Save as profile"],
+  profileNamePlaceholder: ["Nome del profilo, es. Banca", "Profile name, e.g. Bank"],
+  save: ["Salva", "Save"],
+  cancel: ["Annulla", "Cancel"],
+
   passwordLabel: ["Password generata", "Generated password"],
   regenerate: ["Rigenera", "Regenerate"],
   copy: ["Copia", "Copy"],

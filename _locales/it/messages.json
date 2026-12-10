@@ -87,6 +87,24 @@
       }
     }
   },
+  "profile": {
+    "message": "Profilo"
+  },
+  "profileCustom": {
+    "message": "Personalizzato"
+  },
+  "profileSave": {
+    "message": "Salva come profilo"
+  },
+  "profileNamePlaceholder": {
+    "message": "Nome del profilo, es. Banca"
+  },
+  "save": {
+    "message": "Salva"
+  },
+  "cancel": {
+    "message": "Annulla"
+  },
   "passwordLabel": {
     "message": "Password generata"
   },

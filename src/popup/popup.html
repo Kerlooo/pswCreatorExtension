@@ -18,6 +18,20 @@
       </button>
     </div>
 
+    <div class="profile-bar">
+      <select id="profile-select" data-i18n-aria-label="profile">
+        <option value="" data-i18n="profileCustom"></option>
+      </select>
+      <button type="button" id="profile-save" class="icon-btn" data-i18n-title="profileSave" data-i18n-aria-label="profileSave">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10v4z"/></svg>
+      </button>
+    </div>
+    <form id="profile-form" class="profile-form" hidden>
+      <input type="text" id="profile-name" maxlength="40" autocomplete="off" data-i18n-placeholder="profileNamePlaceholder" required>
+      <button type="submit" data-i18n="save"></button>
+      <button type="button" id="profile-cancel" data-i18n="cancel"></button>
+    </form>
+
     <div class="output">
       <div id="password" class="password" role="textbox" aria-readonly="true" tabindex="0" data-i18n-aria-label="passwordLabel"></div>
       <button id="regenerate" class="icon-btn" data-i18n-title="regenerate" data-i18n-aria-label="regenerate">

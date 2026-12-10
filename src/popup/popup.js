@@ -1,11 +1,7 @@
-import {
-  DEFAULT_OPTIONS,
-  generatePassword,
-  entropyBits,
-  strengthLabel,
-} from "../generator.js";
+import { strengthLabel } from "../lib/password.js";
+import { generate as generateValue } from "../lib/generate.js";
+import { loadSettings, saveSettings } from "../lib/settings.js";
 
-const STORAGE_KEY = "options";
 const STRENGTH_COLORS = ["--s0", "--s1", "--s2", "--s3", "--s4"];
 const CHECKBOXES = ["upper", "lower", "digits", "symbols", "excludeAmbiguous"];
 
@@ -21,20 +17,8 @@ const el = {
   error: $("error"),
 };
 
-let options = { ...DEFAULT_OPTIONS };
-
-async function loadOptions() {
-  try {
-    const stored = await chrome.storage.local.get(STORAGE_KEY);
-    return { ...DEFAULT_OPTIONS, ...stored[STORAGE_KEY] };
-  } catch {
-    return { ...DEFAULT_OPTIONS };
-  }
-}
-
-function saveOptions() {
-  chrome.storage.local.set({ [STORAGE_KEY]: options }).catch(() => {});
-}
+let settings;
+let options;
 
 function readForm() {
   options.length = Number(el.length.value);
@@ -47,8 +31,7 @@ function writeForm() {
   for (const id of CHECKBOXES) $(id).checked = options[id];
 }
 
-function renderStrength() {
-  const bits = entropyBits(options);
+function renderStrength(bits) {
   const { level, label } = strengthLabel(bits);
   el.strengthFill.style.width = `${((level + 1) / 5) * 100}%`;
   el.strengthFill.style.background = `var(${STRENGTH_COLORS[level]})`;
@@ -56,8 +39,11 @@ function renderStrength() {
 }
 
 function generate() {
+  let bits = 0;
   try {
-    el.password.value = generatePassword(options);
+    const result = generateValue(settings);
+    el.password.value = result.value;
+    bits = result.bits;
     el.error.hidden = true;
     el.copy.disabled = false;
   } catch (err) {
@@ -67,7 +53,7 @@ function generate() {
     el.copy.disabled = true;
   }
   el.copy.textContent = "Copia";
-  renderStrength();
+  renderStrength(bits);
 }
 
 async function copy() {
@@ -84,12 +70,13 @@ async function copy() {
 function onChange() {
   readForm();
   el.lengthValue.textContent = options.length;
-  saveOptions();
+  saveSettings(settings);
   generate();
 }
 
 async function init() {
-  options = await loadOptions();
+  settings = await loadSettings();
+  options = settings.password;
   writeForm();
   generate();
 

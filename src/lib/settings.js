@@ -1,0 +1,53 @@
+// Modello delle impostazioni salvate in storage.local.
+import { DEFAULT_OPTIONS as PASSWORD_DEFAULTS } from "./password.js";
+
+export const STORAGE_KEY = "settings";
+const LEGACY_KEY = "options";
+
+export const DEFAULT_SETTINGS = {
+  mode: "password",
+  password: { ...PASSWORD_DEFAULTS },
+};
+
+const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+
+// Unisce i dati salvati con i default: le chiavi mancanti prendono il default,
+// quelle sconosciute o di tipo sbagliato vengono scartate.
+export function normalizeSettings(raw, defaults = DEFAULT_SETTINGS) {
+  const out = {};
+  for (const [key, def] of Object.entries(defaults)) {
+    const value = isObject(raw) ? raw[key] : undefined;
+    if (isObject(def)) {
+      out[key] = normalizeSettings(value, def);
+    } else if (Array.isArray(def)) {
+      out[key] = Array.isArray(value) ? value : structuredClone(def);
+    } else {
+      out[key] = typeof value === typeof def ? value : def;
+    }
+  }
+  return out;
+}
+
+export async function loadSettings() {
+  try {
+    const stored = await chrome.storage.local.get([STORAGE_KEY, LEGACY_KEY]);
+    if (!stored[STORAGE_KEY] && stored[LEGACY_KEY]) {
+      // Migrazione dalla v0.1, che salvava solo le opzioni della password.
+      const migrated = normalizeSettings({ password: stored[LEGACY_KEY] });
+      await chrome.storage.local.set({ [STORAGE_KEY]: migrated });
+      await chrome.storage.local.remove(LEGACY_KEY);
+      return migrated;
+    }
+    return normalizeSettings(stored[STORAGE_KEY]);
+  } catch {
+    return normalizeSettings(undefined);
+  }
+}
+
+export async function saveSettings(settings) {
+  try {
+    await chrome.storage.local.set({ [STORAGE_KEY]: settings });
+  } catch {
+    // storage non disponibile (es. pagina aperta fuori dall'estensione)
+  }
+}

@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import {
   CHARSETS,
   AMBIGUOUS,
-  randomInt,
   generatePassword,
   entropyBits,
   strengthLabel,
-} from "../src/generator.js";
+} from "../src/lib/password.js";
+import { randomInt, shuffle } from "../src/lib/random.js";
 
 test("randomInt resta nel range", () => {
   for (let i = 0; i < 2000; i++) {
@@ -21,6 +21,11 @@ test("randomInt rifiuta input non validi", () => {
   assert.throws(() => randomInt(1.5), RangeError);
 });
 
+test("shuffle mantiene gli elementi", () => {
+  const a = [1, 2, 3, 4, 5, 6];
+  assert.deepEqual([...shuffle([...a])].sort(), a);
+});
+
 test("lunghezza rispettata", () => {
   for (const length of [4, 16, 64, 128]) {
     assert.equal(generatePassword({ length }).length, length);
@@ -28,13 +33,14 @@ test("lunghezza rispettata", () => {
 });
 
 test("lunghezza fuori range genera errore", () => {
-  assert.throws(() => generatePassword({ length: 3 }), RangeError);
-  assert.throws(() => generatePassword({ length: 129 }), RangeError);
+  assert.throws(() => generatePassword({ length: 3 }), { code: "errLength" });
+  assert.throws(() => generatePassword({ length: 129 }), { code: "errLength" });
 });
 
 test("nessun set selezionato genera errore", () => {
   assert.throws(() =>
-    generatePassword({ lower: false, upper: false, digits: false, symbols: false })
+    generatePassword({ lower: false, upper: false, digits: false, symbols: false }),
+    { code: "errNoCharset" }
   );
 });
 

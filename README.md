@@ -10,10 +10,12 @@ Estensione browser (Manifest V3) per generare password sicure. Funziona su Chrom
 - Almeno un carattere per ogni set selezionato
 - Indicatore di forza basato sull'entropia
 - Copia negli appunti
+- Scorciatoie: `Alt+Shift+P` apre il popup, `Alt+Shift+O` copia subito una password nuova (modificabili da `chrome://extensions/shortcuts` o da Firefox > Componenti aggiuntivi > Gestisci scorciatoie)
+- Svuotamento automatico degli appunti dopo 60 secondi, solo se contengono ancora la password copiata
 - Tasto destro su un campo: "Genera password qui" (riempie anche il campo di conferma)
 - Le opzioni vengono ricordate
 
-La casualità viene da `crypto.getRandomValues` con rejection sampling, quindi senza bias da modulo. Nessuna password viene salvata o inviata: solo le opzioni restano in `storage.local`.
+La casualità viene da `crypto.getRandomValues` con rejection sampling, quindi senza bias da modulo. Nessuna password viene salvata o inviata: solo le opzioni restano in `storage.local`. Per lo svuotamento degli appunti viene conservato temporaneamente solo l'hash SHA-256 della password copiata, in `storage.session` (memoria, cancellata alla chiusura del browser).
 
 ## Stack
 

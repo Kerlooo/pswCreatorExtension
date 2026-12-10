@@ -24,9 +24,10 @@ export const DEFAULT_OPTIONS = {
 export const MIN_LENGTH = 4;
 export const MAX_LENGTH = 128;
 
-// Tiene solo simboli stampabili non alfanumerici, senza spazi né duplicati.
+// Tiene solo la punteggiatura ASCII stampabile (quella accettata dai siti),
+// senza duplicati: niente emoji, accenti o caratteri combinanti.
 export function cleanSymbols(text) {
-  return [...new Set([...String(text ?? "")].filter((c) => /^[^\p{L}\p{N}\s\p{C}]$/u.test(c)))].join("");
+  return [...new Set([...String(text ?? "")].filter((c) => /^[!-/:-@[-`{-~]$/.test(c)))].join("");
 }
 
 export function activeSets(options) {

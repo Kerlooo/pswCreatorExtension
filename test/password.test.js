@@ -91,6 +91,7 @@ test("entropia e livello", () => {
 
 test("cleanSymbols scarta lettere, cifre, spazi e duplicati", () => {
   assert.equal(cleanSymbols("!a 1!@#\t#è"), "!@#");
+  assert.equal(cleanSymbols("😀€!\u0301"), "!");
   assert.equal(cleanSymbols(""), "");
   assert.equal(cleanSymbols(undefined), "");
 });

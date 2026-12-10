@@ -1,11 +1,49 @@
 import { initI18n, applyI18n, t } from "../lib/i18n.js";
 import { loadSettings, saveSettings, normalizeSettings, STORAGE_KEY } from "../lib/settings.js";
 import { bindForm, writeForm } from "../ui/bind.js";
+import { deleteProfile, renameProfile } from "../lib/profiles.js";
 
 const $ = (id) => document.getElementById(id);
 const isFirefox = typeof browser !== "undefined";
 
 let settings;
+
+function profileSummary(profile) {
+  if (profile.mode === "passphrase") return t("summaryPassphrase", profile.passphrase.words);
+  if (profile.mode === "pin") return t("summaryPin", profile.pin.length);
+  return t("summaryPassword", profile.password.length);
+}
+
+function renderProfiles() {
+  const items = settings.profiles.map((profile) => {
+    const li = document.createElement("li");
+    const name = document.createElement("input");
+    name.type = "text";
+    name.value = profile.name;
+    name.maxLength = 40;
+    name.setAttribute("aria-label", t("profileRename"));
+    name.addEventListener("change", () => {
+      if (renameProfile(settings, profile.id, name.value)) saveSettings(settings);
+      else name.value = profile.name;
+    });
+    const summary = document.createElement("span");
+    summary.className = "summary muted";
+    summary.textContent = profileSummary(profile);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "danger";
+    remove.textContent = t("delete");
+    remove.addEventListener("click", () => {
+      deleteProfile(settings, profile.id);
+      saveSettings(settings);
+      renderProfiles();
+    });
+    li.append(name, summary, remove);
+    return li;
+  });
+  $("profile-list").replaceChildren(...items);
+  $("profiles-empty").hidden = items.length > 0;
+}
 
 async function renderShortcuts() {
   let commands = [];
@@ -44,6 +82,8 @@ function watchStorage() {
     if (area !== "local" || !changes[STORAGE_KEY]) return;
     Object.assign(settings, normalizeSettings(changes[STORAGE_KEY].newValue));
     writeForm(document, settings);
+    // Non ridisegna mentre si sta rinominando, per non perdere il focus.
+    if (!$("profile-list").contains(document.activeElement)) renderProfiles();
   });
 }
 
@@ -53,6 +93,7 @@ async function init() {
   settings = await loadSettings();
   writeForm(document, settings);
   bindForm(document, settings, saveSettings);
+  renderProfiles();
 
   try {
     $("version").textContent = chrome.runtime.getManifest().version;

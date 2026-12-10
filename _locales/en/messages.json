@@ -200,6 +200,45 @@
   "sec300": {
     "message": "5 minutes"
   },
+  "sectionProfiles": {
+    "message": "Profiles"
+  },
+  "profilesHint": {
+    "message": "Create them from the popup with the save button next to the profile list."
+  },
+  "profilesEmpty": {
+    "message": "No saved profiles."
+  },
+  "profileRename": {
+    "message": "Profile name"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "summaryPassword": {
+    "message": "Password, $P1$ characters",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryPassphrase": {
+    "message": "Passphrase, $P1$ words",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryPin": {
+    "message": "PIN, $P1$ digits",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
   "sectionShortcuts": {
     "message": "Keyboard shortcuts"
   },

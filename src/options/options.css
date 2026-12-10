@@ -42,3 +42,10 @@ kbd {
 }
 
 footer { text-align: center; font-size: 12px; }
+
+.profiles li { padding: 8px 0; border-top: 1px solid var(--border); }
+.profiles li:first-child { border-top: 0; }
+.profiles input { flex: 1; min-width: 0; }
+.profiles .summary { flex: 0 0 auto; font-size: 12px; }
+.profiles button { padding: 4px 10px; }
+.card > p { margin: 0; }

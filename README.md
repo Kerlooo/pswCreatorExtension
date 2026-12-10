@@ -69,6 +69,12 @@ test/                 test (node) e test/browser/ (pagine da aprire nel browser)
 
 Dopo una modifica al codice basta ricaricare l'estensione dalla stessa pagina.
 
+## Privacy e pubblicazione
+
+- [PRIVACY.md](PRIVACY.md): cosa viene salvato e perché servono i permessi
+- [docs/PUBBLICAZIONE.md](docs/PUBBLICAZIONE.md): come pubblicare su Chrome Web Store e addons.mozilla.org
+- [store/](store/): testi e screenshot per gli store
+
 ## Traduzioni
 
 I testi stanno in `scripts/messages.js` (italiano e inglese affiancati). Dopo una modifica eseguire `npm run i18n` per rigenerare `_locales/`. L'interfaccia segue la lingua del browser.
@@ -83,6 +89,7 @@ npm run serve         # server locale per aprire le pagine a mano
 npm run lint          # controlla il codice (eslint + web-ext lint)
 npm run build         # crea dist/*-chrome.zip e dist/*-firefox.xpi
 npm start             # apre Firefox con l'estensione caricata
+npm run screenshots   # rigenera gli screenshot per gli store
 npm run icons         # rigenera le icone
 npm run i18n          # rigenera _locales/ da scripts/messages.js
 ```

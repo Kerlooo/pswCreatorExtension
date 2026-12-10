@@ -39,5 +39,6 @@
 
 - [x] Script di build zip/xpi con `web-ext`
 - [x] CI con GitHub Actions (test e lint)
-- [ ] Pubblicazione su Chrome Web Store e addons.mozilla.org
-- [ ] Privacy policy, screenshot e descrizione per gli store
+- [x] Pacchetti pronti per Chrome Web Store e addons.mozilla.org (`npm run build`)
+- [x] Privacy policy, screenshot e descrizione per gli store
+- [ ] Caricamento sugli store: manuale, richiede i tuoi account (vedi `docs/PUBBLICAZIONE.md`)

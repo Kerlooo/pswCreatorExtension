@@ -14,7 +14,9 @@ export function setPath(obj, path, value) {
 
 function readControl(control) {
   if (control.type === "checkbox") return control.checked;
-  if (control.type === "range" || control.type === "number") return Number(control.value);
+  if (control.type === "range" || control.type === "number" || control.dataset.type === "number") {
+    return Number(control.value);
+  }
   return control.value;
 }
 

@@ -10,6 +10,12 @@
 <form>
   <input id="other" type="password">
 </form>
+<form>
+  <input id="current" type="password" autocomplete="current-password">
+  <input id="new" type="password" autocomplete="new-password">
+  <input id="new2" type="password" autocomplete="new-password">
+  <input id="extra" type="password">
+</form>
 <textarea id="area"></textarea>
 <input id="ro" type="text" readonly>
 <pre id="out"></pre>
@@ -32,6 +38,12 @@
   check("non tocca altri form", $("other").value === "");
   check("non tocca campi non password", $("user").value === "mario");
   check("emette evento input", inputEvents === 1);
+
+  $("new").focus();
+  fillField("Nuova1!");
+  check("cambio password: non tocca la password attuale", $("current").value === "");
+  check("cambio password: riempie nuova e conferma", $("new").value === "Nuova1!" && $("new2").value === "Nuova1!");
+  check("cambio password: al massimo un campo di conferma", $("extra").value === "");
 
   $("area").focus();
   check("textarea", fillField("abc") && $("area").value === "abc");

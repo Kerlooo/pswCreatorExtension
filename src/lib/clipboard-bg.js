@@ -7,18 +7,24 @@ let creating = null;
 
 const hasDom = () => typeof document !== "undefined";
 
+// Due chiamate ravvicinate (allarme e scorciatoia) non devono creare due
+// documenti: la creazione in corso viene condivisa, e l'errore "documento già
+// esistente" è ignorato.
 async function ensureOffscreen() {
   if (await chrome.offscreen.hasDocument()) return;
-  creating ??= chrome.offscreen.createDocument({
-    url: OFFSCREEN_URL,
-    reasons: ["CLIPBOARD"],
-    justification: "Copiare la password e svuotare gli appunti",
-  });
-  try {
-    await creating;
-  } finally {
-    creating = null;
-  }
+  creating ??= chrome.offscreen
+    .createDocument({
+      url: OFFSCREEN_URL,
+      reasons: ["CLIPBOARD"],
+      justification: "Copiare la password e svuotare gli appunti",
+    })
+    .catch((err) => {
+      if (!/single offscreen/i.test(String(err?.message))) throw err;
+    })
+    .finally(() => {
+      creating = null;
+    });
+  await creating;
 }
 
 async function viaOffscreen(message) {

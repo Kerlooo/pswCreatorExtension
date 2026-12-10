@@ -91,6 +91,7 @@ test("entropia e livello", () => {
 
 test("cleanSymbols scarta lettere, cifre, spazi e duplicati", () => {
   assert.equal(cleanSymbols("!a 1!@#\t#è"), "!@#");
+  assert.equal(cleanSymbols("😀€!\u0301"), "!");
   assert.equal(cleanSymbols(""), "");
   assert.equal(cleanSymbols(undefined), "");
 });
@@ -106,4 +107,14 @@ test("simboli personalizzati sostituiscono quelli predefiniti", () => {
 test("simboli personalizzati vuoti o non validi usano i predefiniti", () => {
   const pw = generatePassword({ length: 60, lower: false, upper: false, digits: false, customSymbols: "abc" });
   assert.ok([...pw].every((c) => CHARSETS.symbols.includes(c)));
+});
+
+test("entropia esatta con il vincolo di un carattere per set", () => {
+  // lunghezza 4, quattro set: 95^4 = 26.3 bit senza vincolo, circa 22 con il vincolo
+  assert.equal(entropyBits({ length: 4 }), 22);
+  // un solo set: nessun vincolo, 26^10
+  assert.equal(entropyBits({ length: 10, upper: false, digits: false, symbols: false }), 47);
+  // per lunghezze grandi il vincolo pesa pochissimo
+  assert.equal(entropyBits({ length: 20 }), 129);
+  assert.equal(entropyBits({ length: 3 }), 0);
 });

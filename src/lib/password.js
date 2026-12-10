@@ -24,9 +24,10 @@ export const DEFAULT_OPTIONS = {
 export const MIN_LENGTH = 4;
 export const MAX_LENGTH = 128;
 
-// Tiene solo simboli stampabili non alfanumerici, senza spazi né duplicati.
+// Tiene solo la punteggiatura ASCII stampabile (quella accettata dai siti),
+// senza duplicati: niente emoji, accenti o caratteri combinanti.
 export function cleanSymbols(text) {
-  return [...new Set([...String(text ?? "")].filter((c) => /^[^\p{L}\p{N}\s\p{C}]$/u.test(c)))].join("");
+  return [...new Set([...String(text ?? "")].filter((c) => /^[!-/:-@[-`{-~]$/.test(c)))].join("");
 }
 
 export function activeSets(options) {
@@ -66,10 +67,34 @@ export function generatePassword(opts = {}) {
   return shuffle(chars).join("");
 }
 
-export function entropyBits(options) {
-  const poolSize = activeSets({ ...DEFAULT_OPTIONS, ...options }).join("").length;
-  if (poolSize === 0) return 0;
-  return Math.round(options.length * Math.log2(poolSize));
+function log2Big(n) {
+  const bin = n.toString(2);
+  const head = bin.slice(0, 53);
+  return Math.log2(parseInt(head, 2)) + (bin.length - head.length);
+}
+
+// Entropia esatta: log2 del numero di password possibili con almeno un
+// carattere per ogni set (inclusione-esclusione sui set, che sono disgiunti).
+export function entropyBits(opts) {
+  const options = { ...DEFAULT_OPTIONS, ...opts };
+  const sizes = activeSets(options).map((s) => s.length);
+  const length = Math.trunc(options.length);
+  if (sizes.length === 0 || !(length >= MIN_LENGTH && length <= MAX_LENGTH)) return 0;
+  const pool = sizes.reduce((a, b) => a + b, 0);
+  let count = 0n;
+  for (let mask = 0; mask < 1 << sizes.length; mask++) {
+    let excluded = 0;
+    let parity = 0;
+    sizes.forEach((size, i) => {
+      if (mask & (1 << i)) {
+        excluded += size;
+        parity ^= 1;
+      }
+    });
+    const term = BigInt(pool - excluded) ** BigInt(length);
+    count += parity ? -term : term;
+  }
+  return count > 0n ? Math.round(log2Big(count)) : 0;
 }
 
 // Livello 0-4 in base ai bit di entropia.

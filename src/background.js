@@ -44,9 +44,8 @@ chrome.runtime.onMessage.addListener((msg) => {
 });
 
 chrome.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === ALARM_NAME) {
-    runClear({ read: readClipboard, write: writeClipboard });
-  }
+  if (alarm.name !== ALARM_NAME) return undefined;
+  return runClear({ read: readClipboard, write: writeClipboard });
 });
 
 function flashBadge(text, color) {

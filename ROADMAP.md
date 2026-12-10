@@ -18,9 +18,9 @@
 
 ## v0.3 - Passphrase
 
-- [ ] Modalità passphrase stile diceware con wordlist italiana e inglese
-- [ ] Opzioni: numero di parole, separatore, maiuscole, numero aggiunto
-- [ ] Modalità PIN (solo cifre, 4-12)
+- [x] Modalità passphrase stile diceware con wordlist italiana e inglese
+- [x] Opzioni: numero di parole, separatore, maiuscole, numero aggiunto
+- [x] Modalità PIN (solo cifre, 4-12)
 
 ## v0.4 - Personalizzazione
 

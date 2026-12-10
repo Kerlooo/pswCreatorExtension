@@ -7,6 +7,12 @@
 </head>
 <body>
   <main>
+    <div class="segmented" role="tablist" id="modes">
+      <button type="button" role="tab" data-mode="password" data-i18n="modePassword"></button>
+      <button type="button" role="tab" data-mode="passphrase" data-i18n="modePassphrase"></button>
+      <button type="button" role="tab" data-mode="pin" data-i18n="modePin"></button>
+    </div>
+
     <div class="output">
       <div id="password" class="password" role="textbox" aria-readonly="true" tabindex="0" data-i18n-aria-label="passwordLabel"></div>
       <button id="regenerate" class="icon-btn" data-i18n-title="regenerate" data-i18n-aria-label="regenerate">
@@ -21,22 +27,61 @@
 
     <button id="copy" class="primary" data-i18n="copy"></button>
 
-    <section class="options">
-      <div class="length">
-        <label for="length"><span data-i18n="length"></span> <output id="length-value"></output></label>
-        <input id="length" type="range" min="4" max="128">
-        <div class="presets" id="presets">
-          <button type="button" data-length="12">12</button>
-          <button type="button" data-length="16">16</button>
-          <button type="button" data-length="24">24</button>
-          <button type="button" data-length="32">32</button>
+    <section class="options" data-section="password">
+      <div class="range">
+        <label for="pw-length"><span data-i18n="length"></span> <output data-show="password.length"></output></label>
+        <input id="pw-length" type="range" min="4" max="128" data-bind="password.length">
+        <div class="presets" data-presets="password.length">
+          <button type="button" data-value="12">12</button>
+          <button type="button" data-value="16">16</button>
+          <button type="button" data-value="24">24</button>
+          <button type="button" data-value="32">32</button>
         </div>
       </div>
-      <label><input type="checkbox" id="upper"> <span data-i18n="upper"></span></label>
-      <label><input type="checkbox" id="lower"> <span data-i18n="lower"></span></label>
-      <label><input type="checkbox" id="digits"> <span data-i18n="digits"></span></label>
-      <label><input type="checkbox" id="symbols"> <span data-i18n="symbols"></span></label>
-      <label><input type="checkbox" id="excludeAmbiguous"> <span data-i18n="excludeAmbiguous"></span></label>
+      <label class="check"><input type="checkbox" data-bind="password.upper"> <span data-i18n="upper"></span></label>
+      <label class="check"><input type="checkbox" data-bind="password.lower"> <span data-i18n="lower"></span></label>
+      <label class="check"><input type="checkbox" data-bind="password.digits"> <span data-i18n="digits"></span></label>
+      <label class="check"><input type="checkbox" data-bind="password.symbols"> <span data-i18n="symbols"></span></label>
+      <label class="check"><input type="checkbox" data-bind="password.excludeAmbiguous"> <span data-i18n="excludeAmbiguous"></span></label>
+    </section>
+
+    <section class="options" data-section="passphrase" hidden>
+      <div class="range">
+        <label for="pp-words"><span data-i18n="words"></span> <output data-show="passphrase.words"></output></label>
+        <input id="pp-words" type="range" min="3" max="12" data-bind="passphrase.words">
+      </div>
+      <label class="row">
+        <span data-i18n="separator"></span>
+        <select data-bind="passphrase.separator">
+          <option value="-" data-i18n="sepDash"></option>
+          <option value=" " data-i18n="sepSpace"></option>
+          <option value="." data-i18n="sepDot"></option>
+          <option value="_" data-i18n="sepUnderscore"></option>
+          <option value="" data-i18n="sepNone"></option>
+        </select>
+      </label>
+      <label class="row">
+        <span data-i18n="language"></span>
+        <select data-bind="passphrase.language">
+          <option value="auto" data-i18n="langAuto"></option>
+          <option value="it">Italiano</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" data-bind="passphrase.capitalize"> <span data-i18n="capitalize"></span></label>
+      <label class="check"><input type="checkbox" data-bind="passphrase.addNumber"> <span data-i18n="addNumber"></span></label>
+    </section>
+
+    <section class="options" data-section="pin" hidden>
+      <div class="range">
+        <label for="pin-length"><span data-i18n="digitsCount"></span> <output data-show="pin.length"></output></label>
+        <input id="pin-length" type="range" min="4" max="12" data-bind="pin.length">
+        <div class="presets" data-presets="pin.length">
+          <button type="button" data-value="4">4</button>
+          <button type="button" data-value="6">6</button>
+          <button type="button" data-value="8">8</button>
+        </div>
+      </div>
     </section>
 
     <p id="error" class="error" hidden></p>

@@ -1,5 +1,7 @@
 // Modello delle impostazioni salvate in storage.local.
 import { DEFAULT_OPTIONS as PASSWORD_DEFAULTS } from "./password.js";
+import { DEFAULT_PASSPHRASE } from "./passphrase.js";
+import { DEFAULT_PIN } from "./pin.js";
 
 export const STORAGE_KEY = "settings";
 const LEGACY_KEY = "options";
@@ -7,6 +9,8 @@ const LEGACY_KEY = "options";
 export const DEFAULT_SETTINGS = {
   mode: "password",
   password: { ...PASSWORD_DEFAULTS },
+  passphrase: { ...DEFAULT_PASSPHRASE },
+  pin: { ...DEFAULT_PIN },
   // Secondi dopo cui svuotare gli appunti (0 = mai).
   clipboardClearSeconds: 60,
 };

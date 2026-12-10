@@ -4,6 +4,14 @@ Estensione browser (Manifest V3) per generare password sicure. Funziona su Chrom
 
 ## Funzionalità
 
+Tre modalità:
+
+- **Password**: caratteri casuali
+- **Passphrase**: parole casuali (lista BIP39 italiana o inglese, 2048 parole, 11 bit a parola) con separatore, iniziali maiuscole e numero opzionali
+- **PIN**: da 4 a 12 cifre
+
+Opzioni della password:
+
 - Lunghezza da 4 a 128 caratteri, con preset rapidi 12 / 16 / 24 / 32
 - Anteprima con numeri e simboli colorati
 - Set selezionabili: maiuscole, minuscole, numeri, simboli
@@ -67,6 +75,10 @@ npm start       # apre Firefox con l'estensione caricata
 npm run icons   # rigenera le icone
 npm run i18n    # rigenera _locales/ da scripts/messages.js
 ```
+
+## Crediti
+
+Liste di parole da [BIP-0039](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki), licenza MIT.
 
 ## Licenza
 

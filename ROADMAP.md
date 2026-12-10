@@ -11,7 +11,7 @@
 ## v0.2 - Comodità d'uso
 
 - [ ] Scorciatoia da tastiera per aprire il popup o copiare al volo una nuova password
-- [ ] Menu contestuale "Genera password qui" sui campi password
+- [x] Menu contestuale "Genera password qui" sui campi password
 - [ ] Svuotamento automatico degli appunti dopo 30-60 secondi
 - [ ] Preset rapidi di lunghezza (12 / 16 / 24 / 32)
 - [ ] Anteprima con numeri e simboli colorati

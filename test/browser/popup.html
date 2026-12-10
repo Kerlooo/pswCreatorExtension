@@ -6,24 +6,23 @@
   body { display: flex; gap: 16px; font: 13px monospace; }
   iframe { width: 340px; height: 640px; border: 1px solid #ccc; }
 </style>
-<iframe id="frame" src="../../src/popup/popup.html?lang=it"></iframe>
+<iframe id="frame"></iframe>
 <pre id="out">in esecuzione...</pre>
 <!-- Tiene aperto il caricamento finché la pagina non ha inviato l'esito. -->
 <img src="/__wait?page=popup" alt="" hidden>
 <script type="module">
   import { runPopupTests } from "./popup-tests.js";
+  import { createChromeMock, loadWithMock, until } from "./chrome-mock.js";
   import { report } from "./report.js";
-  const frame = document.getElementById("frame");
-  const run = () => {
-    let results;
-    try {
-      results = runPopupTests(frame.contentWindow);
-    } catch (err) {
-      results = [`FAIL eccezione: ${err.message}`];
-    }
-    report("popup", results);
-  };
-  // Il popup si inizializza in modo asincrono: attende che il valore sia generato.
-  const wait = () => (frame.contentDocument?.getElementById("password")?.textContent ? run() : setTimeout(wait, 20));
-  wait();
+
+  let results;
+  try {
+    const mock = createChromeMock({ settings: { historyEnabled: true } });
+    const win = await loadWithMock(document.getElementById("frame"), "../../src/popup/popup.html", mock);
+    await until(() => win.document.getElementById("password")?.textContent);
+    results = await runPopupTests(win, mock);
+  } catch (err) {
+    results = [`FAIL eccezione: ${err.message}`];
+  }
+  report("popup", results);
 </script>

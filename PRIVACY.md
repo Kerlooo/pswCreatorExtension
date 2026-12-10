@@ -37,7 +37,7 @@ L'estensione non effettua richieste di rete, con un'unica eccezione facoltativa:
 
 **Contatti**
 
-Per domande apri una issue sul repository del progetto.
+Per domande apri una issue su <https://github.com/Kerlooo/pswCreatorExtension/issues>.
 
 ## English
 
@@ -72,4 +72,4 @@ The extension makes no network requests, with one optional exception: the data b
 
 **Contact**
 
-For questions, open an issue on the project repository.
+For questions, open an issue at <https://github.com/Kerlooo/pswCreatorExtension/issues>.

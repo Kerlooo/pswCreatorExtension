@@ -13,8 +13,8 @@
 - [x] Scorciatoia da tastiera per aprire il popup o copiare al volo una nuova password
 - [x] Menu contestuale "Genera password qui" sui campi password
 - [x] Svuotamento automatico degli appunti dopo 30-60 secondi
-- [ ] Preset rapidi di lunghezza (12 / 16 / 24 / 32)
-- [ ] Anteprima con numeri e simboli colorati
+- [x] Preset rapidi di lunghezza (12 / 16 / 24 / 32)
+- [x] Anteprima con numeri e simboli colorati
 
 ## v0.3 - Passphrase
 

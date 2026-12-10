@@ -23,8 +23,8 @@ test("chiamate concorrenti creano un solo documento offscreen", async () => {
 });
 
 test("errore 'documento già esistente' ignorato", async () => {
-  const original = chrome.offscreen.hasDocument;
-  chrome.offscreen.hasDocument = async () => false;
+  const original = globalThis.chrome.offscreen.hasDocument;
+  globalThis.chrome.offscreen.hasDocument = async () => false;
   assert.equal(await writeClipboard("c"), true);
-  chrome.offscreen.hasDocument = original;
+  globalThis.chrome.offscreen.hasDocument = original;
 });

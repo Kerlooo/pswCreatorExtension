@@ -47,6 +47,10 @@ test/                 test del generatore
 
 Dopo una modifica al codice basta ricaricare l'estensione dalla stessa pagina.
 
+## Traduzioni
+
+I testi stanno in `scripts/messages.js` (italiano e inglese affiancati). Dopo una modifica eseguire `npm run i18n` per rigenerare `_locales/`. L'interfaccia segue la lingua del browser.
+
 ## Comandi
 
 ```sh
@@ -56,6 +60,7 @@ npm run lint    # controlla il codice (eslint + web-ext lint)
 npm run build   # crea dist/*-chrome.zip e dist/*-firefox.xpi
 npm start       # apre Firefox con l'estensione caricata
 npm run icons   # rigenera le icone
+npm run i18n    # rigenera _locales/ da scripts/messages.js
 ```
 
 ## Licenza

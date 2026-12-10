@@ -27,7 +27,7 @@
 - [ ] Set di simboli personalizzato
 - [ ] Profili salvati (es. "Banca", "Wi-Fi")
 - [ ] Pagina opzioni completa
-- [ ] Localizzazione italiano/inglese con `_locales`
+- [x] Localizzazione italiano/inglese con `_locales`
 
 ## v0.5 - Controllo e sicurezza
 

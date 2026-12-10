@@ -21,6 +21,7 @@ Opzioni della password:
 - Copia negli appunti
 - Scorciatoie: `Alt+Shift+P` apre il popup, `Alt+Shift+O` copia subito una password nuova (modificabili da `chrome://extensions/shortcuts` o da Firefox > Componenti aggiuntivi > Gestisci scorciatoie)
 - Svuotamento automatico degli appunti (di default dopo 1 minuto, configurabile), solo se contengono ancora la password copiata
+- Profili salvati (es. "Banca", "Wi-Fi"): si creano dal popup e si gestiscono nella pagina impostazioni
 - Pagina impostazioni (icona ingranaggio nel popup)
 - Tasto destro su un campo: "Genera password qui" (riempie anche il campo di conferma)
 - Le opzioni vengono ricordate
@@ -70,13 +71,15 @@ I testi stanno in `scripts/messages.js` (italiano e inglese affiancati). Dopo un
 ## Comandi
 
 ```sh
-npm install     # installa gli strumenti di sviluppo (una volta sola)
-npm test        # esegue i test
-npm run lint    # controlla il codice (eslint + web-ext lint)
-npm run build   # crea dist/*-chrome.zip e dist/*-firefox.xpi
-npm start       # apre Firefox con l'estensione caricata
-npm run icons   # rigenera le icone
-npm run i18n    # rigenera _locales/ da scripts/messages.js
+npm install           # installa gli strumenti di sviluppo (una volta sola)
+npm test              # test della logica (node)
+npm run test:browser  # test delle pagine in Firefox headless
+npm run serve         # server locale per aprire le pagine a mano
+npm run lint          # controlla il codice (eslint + web-ext lint)
+npm run build         # crea dist/*-chrome.zip e dist/*-firefox.xpi
+npm start             # apre Firefox con l'estensione caricata
+npm run icons         # rigenera le icone
+npm run i18n          # rigenera _locales/ da scripts/messages.js
 ```
 
 ## Crediti

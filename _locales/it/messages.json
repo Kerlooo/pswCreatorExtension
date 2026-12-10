@@ -87,6 +87,24 @@
       }
     }
   },
+  "profile": {
+    "message": "Profilo"
+  },
+  "profileCustom": {
+    "message": "Personalizzato"
+  },
+  "profileSave": {
+    "message": "Salva come profilo"
+  },
+  "profileNamePlaceholder": {
+    "message": "Nome del profilo, es. Banca"
+  },
+  "save": {
+    "message": "Salva"
+  },
+  "cancel": {
+    "message": "Annulla"
+  },
   "passwordLabel": {
     "message": "Password generata"
   },
@@ -181,6 +199,45 @@
   },
   "sec300": {
     "message": "5 minuti"
+  },
+  "sectionProfiles": {
+    "message": "Profili"
+  },
+  "profilesHint": {
+    "message": "Si creano dal popup con il pulsante di salvataggio accanto all'elenco dei profili."
+  },
+  "profilesEmpty": {
+    "message": "Nessun profilo salvato."
+  },
+  "profileRename": {
+    "message": "Nome del profilo"
+  },
+  "delete": {
+    "message": "Elimina"
+  },
+  "summaryPassword": {
+    "message": "Password, $P1$ caratteri",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryPassphrase": {
+    "message": "Passphrase, $P1$ parole",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryPin": {
+    "message": "PIN, $P1$ cifre",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "sectionShortcuts": {
     "message": "Scorciatoie da tastiera"

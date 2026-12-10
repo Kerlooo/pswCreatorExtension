@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Test fillField</title>
-<!-- Apri con un server locale (python3 -m http.server) e controlla l'esito a schermo. -->
+<!-- Esegui con `npm run test:browser`, oppure apri da `npm run serve`. -->
 <form id="signup">
   <input id="user" type="text" value="mario">
   <input id="pw" type="password">
@@ -13,8 +13,11 @@
 <textarea id="area"></textarea>
 <input id="ro" type="text" readonly>
 <pre id="out"></pre>
+<!-- Tiene aperto il caricamento finché la pagina non ha inviato l'esito. -->
+<img src="/__wait?page=fill" alt="" hidden>
 <script type="module">
   import { fillField } from "../../src/lib/fill.js";
+  import { report } from "./report.js";
   const $ = (id) => document.getElementById(id);
   const results = [];
   const check = (name, ok) => results.push(`${ok ? "OK  " : "FAIL"} ${name}`);
@@ -39,6 +42,5 @@
   document.activeElement.blur();
   check("nessun campo attivo", fillField("x") === false);
 
-  $("out").textContent = results.join("\n");
-  document.title = results.some((r) => r.startsWith("FAIL")) ? "FAIL" : "PASS";
+  report("fill", results);
 </script>

@@ -8,10 +8,12 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
+    "test:browser": "node scripts/browser-tests.js",
     "lint": "eslint . && web-ext lint",
     "build": "node scripts/build.js",
-    "icons": "node scripts/make-icons.js",
+    "serve": "node scripts/dev-server.js",
     "start": "web-ext run",
+    "icons": "node scripts/make-icons.js",
     "i18n": "node scripts/build-locales.js"
   },
   "devDependencies": {

@@ -7,6 +7,7 @@ main { padding: 16px; display: grid; gap: 12px; }
 .output { display: flex; gap: 8px; }
 .topbar { display: flex; gap: 8px; }
 .topbar .segmented { flex: 1; }
+.output .icon-btn { align-self: flex-start; height: 40px; }
 .ghost { border-color: transparent; background: transparent; color: var(--muted); }
 
 .password {
@@ -51,3 +52,8 @@ select { padding: 4px 6px; }
   font: 13px ui-monospace, monospace;
 }
 .symbols-input::placeholder { font-family: system-ui, sans-serif; }
+
+.profile-bar, .profile-form { display: flex; gap: 8px; }
+.profile-bar select { flex: 1; min-width: 0; }
+.profile-form input { flex: 1; min-width: 0; }
+.profile-form button { padding: 0 10px; }

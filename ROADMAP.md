@@ -25,7 +25,7 @@
 ## v0.4 - Personalizzazione
 
 - [x] Set di simboli personalizzato
-- [ ] Profili salvati (es. "Banca", "Wi-Fi")
+- [x] Profili salvati (es. "Banca", "Wi-Fi")
 - [x] Pagina opzioni completa
 - [x] Localizzazione italiano/inglese con `_locales`
 

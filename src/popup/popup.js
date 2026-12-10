@@ -3,6 +3,7 @@ import { initI18n, applyI18n, t } from "../lib/i18n.js";
 import { generate as generateValue } from "../lib/generate.js";
 import { loadSettings, saveSettings } from "../lib/settings.js";
 import { bindForm, writeForm } from "../ui/bind.js";
+import { applyProfile, matchingProfile, upsertProfile } from "../lib/profiles.js";
 
 const STRENGTH_COLORS = ["--s0", "--s1", "--s2", "--s3", "--s4"];
 
@@ -118,8 +119,51 @@ function renderDependent() {
   document.querySelector(".symbols-input").hidden = !settings.password.symbols;
 }
 
+function renderProfiles() {
+  const select = $("profile-select");
+  const options = settings.profiles.map((profile) => {
+    const option = document.createElement("option");
+    option.value = profile.id;
+    option.textContent = profile.name;
+    return option;
+  });
+  select.replaceChildren(select.options[0], ...options);
+  select.value = matchingProfile(settings)?.id ?? "";
+}
+
+function setupProfiles() {
+  const select = $("profile-select");
+  const form = $("profile-form");
+  const name = $("profile-name");
+  const toggleForm = (show) => {
+    form.hidden = !show;
+    if (show) {
+      name.value = matchingProfile(settings)?.name ?? "";
+      name.focus();
+    }
+  };
+
+  select.addEventListener("change", () => {
+    const profile = settings.profiles.find((p) => p.id === select.value);
+    if (!profile) return;
+    applyProfile(settings, profile);
+    writeForm(document, settings);
+    renderMode();
+    onSettingsChange();
+  });
+  $("profile-save").addEventListener("click", () => toggleForm(form.hidden));
+  $("profile-cancel").addEventListener("click", () => toggleForm(false));
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!upsertProfile(settings, name.value)) return;
+    toggleForm(false);
+    onSettingsChange();
+  });
+}
+
 function onSettingsChange() {
   renderDependent();
+  renderProfiles();
   saveSettings(settings);
   generate();
 }
@@ -134,6 +178,8 @@ async function init() {
   writeForm(document, settings);
   renderMode();
   renderDependent();
+  renderProfiles();
+  setupProfiles();
   generate();
 
   bindForm(document, settings, onSettingsChange);

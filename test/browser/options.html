@@ -1,0 +1,70 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Test opzioni</title>
+<!-- Esegui con `npm run test:browser`, oppure apri da `npm run serve`. -->
+<style>
+  body { display: flex; gap: 16px; font: 13px monospace; }
+  iframe { width: 640px; height: 640px; border: 1px solid #ccc; }
+</style>
+<iframe id="frame"></iframe>
+<pre id="out">in esecuzione...</pre>
+<!-- Tiene aperto il caricamento finché la pagina non ha inviato l'esito. -->
+<img src="/__wait?page=options" alt="" hidden>
+<script type="module">
+  import { createChromeMock, loadWithMock, until } from "./chrome-mock.js";
+  import { report } from "./report.js";
+
+  const results = [];
+  const check = (name, ok) => results.push(`${ok ? "OK  " : "FAIL"} ${name}`);
+  const done = () => report("options", results);
+
+  const mock = createChromeMock({
+    settings: {
+      clipboardClearSeconds: 120,
+      profiles: [
+        { id: "a", name: "Banca", mode: "password", password: { length: 16 } },
+        { id: "b", name: "Wi-Fi", mode: "passphrase", passphrase: { words: 5 } },
+        { id: "c", name: "Carta", mode: "pin", pin: { length: 5 } },
+      ],
+    },
+  });
+
+  try {
+    const win = await loadWithMock(document.getElementById("frame"), "../../src/options/options.html", mock);
+    const doc = win.document;
+    const $ = (id) => doc.getElementById(id);
+    await until(() => $("profile-list")?.children.length === 3);
+
+    const clear = doc.querySelector('[data-bind="clipboardClearSeconds"]');
+    check("legge il tempo di svuotamento", clear.value === "120");
+    clear.value = "0";
+    clear.dispatchEvent(new win.Event("change", { bubbles: true }));
+    check("salva il tempo come numero", mock.data.settings.clipboardClearSeconds === 0);
+
+    const items = [...$("profile-list").children];
+    check("mostra i profili", items.length === 3);
+    check("riepilogo password", items[0].textContent.includes("Password, 16 caratteri"));
+    check("riepilogo passphrase", items[1].textContent.includes("Passphrase, 5 parole"));
+    check("riepilogo PIN", items[2].textContent.includes("PIN, 5 cifre"));
+
+    const name = items[0].querySelector("input");
+    name.value = "Banca personale";
+    name.dispatchEvent(new win.Event("change", { bubbles: true }));
+    check("rinomina", mock.data.settings.profiles[0].name === "Banca personale");
+
+    name.value = "   ";
+    name.dispatchEvent(new win.Event("change", { bubbles: true }));
+    check("nome vuoto rifiutato", name.value === "Banca personale");
+
+    items[1].querySelector("button").click();
+    check("elimina", mock.data.settings.profiles.length === 2 && $("profile-list").children.length === 2);
+    check("messaggio vuoto nascosto", $("profiles-empty").hidden);
+
+    await until(() => $("shortcut-list").children.length === 2);
+    check("elenca le scorciatoie", $("shortcut-list").textContent.includes("Alt+Shift+P"));
+    check("scorciatoia non impostata", $("shortcut-list").textContent.includes("Non impostata"));
+  } catch (err) {
+    results.push(`FAIL eccezione: ${err.message}`);
+  }
+  done();
+</script>

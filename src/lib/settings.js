@@ -13,7 +13,22 @@ export const DEFAULT_SETTINGS = {
   pin: { ...DEFAULT_PIN },
   // Secondi dopo cui svuotare gli appunti (0 = mai).
   clipboardClearSeconds: 60,
+  // [{ id, name, mode, password, passphrase, pin }]
+  profiles: [],
 };
+
+const GENERATOR_DEFAULTS = {
+  mode: DEFAULT_SETTINGS.mode,
+  password: DEFAULT_SETTINGS.password,
+  passphrase: DEFAULT_SETTINGS.passphrase,
+  pin: DEFAULT_SETTINGS.pin,
+};
+
+function normalizeProfiles(list) {
+  return list
+    .filter((p) => isObject(p) && typeof p.id === "string" && typeof p.name === "string" && p.name)
+    .map((p) => ({ id: p.id, name: p.name, ...normalizeSettings(p, GENERATOR_DEFAULTS) }));
+}
 
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 
@@ -21,6 +36,7 @@ const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v)
 // quelle sconosciute o di tipo sbagliato vengono scartate.
 export function normalizeSettings(raw, defaults = DEFAULT_SETTINGS) {
   const out = {};
+  const isRoot = defaults === DEFAULT_SETTINGS;
   for (const [key, def] of Object.entries(defaults)) {
     const value = isObject(raw) ? raw[key] : undefined;
     if (isObject(def)) {
@@ -31,6 +47,7 @@ export function normalizeSettings(raw, defaults = DEFAULT_SETTINGS) {
       out[key] = typeof value === typeof def ? value : def;
     }
   }
+  if (isRoot) out.profiles = normalizeProfiles(out.profiles);
   return out;
 }
 

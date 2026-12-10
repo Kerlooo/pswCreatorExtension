@@ -12,7 +12,14 @@ export default [
     },
   },
   {
-    files: ["test/**/*.js", "scripts/**/*.js", "*.js", "*.mjs"],
+    files: ["test/browser/**/*.js"],
+    languageOptions: {
+      sourceType: "module",
+      globals: { ...globals.browser },
+    },
+  },
+  {
+    files: ["test/*.js", "scripts/**/*.js", "*.js", "*.mjs"],
     languageOptions: {
       sourceType: "module",
       globals: { ...globals.node },

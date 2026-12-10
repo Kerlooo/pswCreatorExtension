@@ -1,6 +1,7 @@
 // Controllo su Have I Been Pwned con k-anonymity: al servizio arrivano solo
 // i primi 5 caratteri dell'hash SHA-1, mai la password né l'hash completo.
 // https://haveibeenpwned.com/API/v3#PwnedPasswords
+import { isFirefox } from "./platform.js";
 
 export const HIBP_ORIGIN = "https://api.pwnedpasswords.com/*";
 const RANGE_URL = "https://api.pwnedpasswords.com/range/";
@@ -34,15 +35,16 @@ export async function pwnedCount(password, fetchImpl = fetch) {
 
 // Permessi opzionali: l'host e, su Firefox, il consenso alla trasmissione di dati.
 export function hibpPermissions() {
-  const isFirefox = typeof browser !== "undefined";
-  return isFirefox
+  return isFirefox()
     ? { origins: [HIBP_ORIGIN], data_collection: ["authenticationInfo"] }
     : { origins: [HIBP_ORIGIN] };
 }
 
+// Attivo solo se ci sono tutti i permessi: su Firefox l'host può essere
+// concesso da solo (about:addons) senza il consenso alla trasmissione dei dati.
 export async function hibpEnabled() {
   try {
-    return await chrome.permissions.contains({ origins: [HIBP_ORIGIN] });
+    return await chrome.permissions.contains(hibpPermissions());
   } catch {
     return false;
   }

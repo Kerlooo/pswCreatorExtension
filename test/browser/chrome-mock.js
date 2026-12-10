@@ -33,6 +33,7 @@ export function createChromeMock(initial = {}, initialSession = {}) {
     },
     runtime: {
       getManifest: () => ({ version: "test" }),
+      getURL: (path) => `chrome-extension://test/${path}`,
       sendMessage(msg) {
         this._mock.sent.push(msg);
         return Promise.resolve();

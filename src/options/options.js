@@ -4,9 +4,9 @@ import { bindForm, writeForm } from "../ui/bind.js";
 import { deleteProfile, renameProfile } from "../lib/profiles.js";
 import { hibpEnabled, hibpPermissions } from "../lib/hibp.js";
 import { clearHistory } from "../lib/history.js";
+import { isFirefox } from "../lib/platform.js";
 
 const $ = (id) => document.getElementById(id);
-const isFirefox = typeof browser !== "undefined";
 
 let settings;
 
@@ -90,11 +90,12 @@ async function renderShortcuts() {
 
 function setupShortcutButton() {
   const button = $("edit-shortcuts");
-  const canOpen = !isFirefox || typeof chrome.commands?.openShortcutSettings === "function";
+  const firefox = isFirefox();
+  const canOpen = !firefox || typeof chrome.commands?.openShortcutSettings === "function";
   button.hidden = !canOpen;
   $("shortcuts-hint").hidden = canOpen;
   button.addEventListener("click", () => {
-    if (isFirefox) chrome.commands.openShortcutSettings();
+    if (firefox) chrome.commands.openShortcutSettings();
     else chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
   });
 }

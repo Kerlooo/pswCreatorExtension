@@ -20,7 +20,8 @@ Opzioni della password:
 - Indicatore di forza basato sull'entropia
 - Copia negli appunti
 - Scorciatoie: `Alt+Shift+P` apre il popup, `Alt+Shift+O` copia subito una password nuova (modificabili da `chrome://extensions/shortcuts` o da Firefox > Componenti aggiuntivi > Gestisci scorciatoie)
-- Svuotamento automatico degli appunti dopo 60 secondi, solo se contengono ancora la password copiata
+- Svuotamento automatico degli appunti (di default dopo 1 minuto, configurabile), solo se contengono ancora la password copiata
+- Pagina impostazioni (icona ingranaggio nel popup)
 - Tasto destro su un campo: "Genera password qui" (riempie anche il campo di conferma)
 - Le opzioni vengono ricordate
 
@@ -40,6 +41,8 @@ manifest.json         configurazione dell'estensione
 src/lib/              logica: generatori, impostazioni, traduzioni
 src/background.js     menu contestuale e scorciatoie
 src/popup/            interfaccia del popup
+src/options/          pagina impostazioni
+src/ui/               tema CSS e binding dei form condivisi
 icons/                icone PNG
 scripts/make-icons.js rigenera le icone
 test/                 test (node) e test/browser/ (pagine da aprire nel browser)

@@ -2,7 +2,7 @@ import { strengthLevel } from "../lib/password.js";
 import { initI18n, applyI18n, t } from "../lib/i18n.js";
 import { generate as generateValue } from "../lib/generate.js";
 import { loadSettings, saveSettings } from "../lib/settings.js";
-import { bindForm, writeForm } from "./bind.js";
+import { bindForm, writeForm } from "../ui/bind.js";
 
 const STRENGTH_COLORS = ["--s0", "--s1", "--s2", "--s3", "--s4"];
 
@@ -145,6 +145,10 @@ async function init() {
     onSettingsChange();
   });
   el.regenerate.addEventListener("click", generate);
+  $("open-options").addEventListener("click", () => {
+    chrome.runtime.openOptionsPage();
+    window.close();
+  });
   el.copy.addEventListener("click", copy);
   el.password.addEventListener("focus", selectValue);
 }

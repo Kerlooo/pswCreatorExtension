@@ -152,6 +152,48 @@
       }
     }
   },
+  "optionsTitle": {
+    "message": "Impostazioni di Psw Creator"
+  },
+  "openOptions": {
+    "message": "Impostazioni"
+  },
+  "sectionGeneral": {
+    "message": "Generale"
+  },
+  "clipboardClear": {
+    "message": "Svuota gli appunti dopo"
+  },
+  "clipboardClearHint": {
+    "message": "Solo se contengono ancora la password copiata"
+  },
+  "never": {
+    "message": "Mai"
+  },
+  "sec30": {
+    "message": "30 secondi"
+  },
+  "sec60": {
+    "message": "1 minuto"
+  },
+  "sec120": {
+    "message": "2 minuti"
+  },
+  "sec300": {
+    "message": "5 minuti"
+  },
+  "sectionShortcuts": {
+    "message": "Scorciatoie da tastiera"
+  },
+  "editShortcuts": {
+    "message": "Modifica scorciatoie"
+  },
+  "shortcutNotSet": {
+    "message": "Non impostata"
+  },
+  "shortcutsHintFirefox": {
+    "message": "Per modificarle: Componenti aggiuntivi > icona ingranaggio > Gestisci scorciatoie."
+  },
   "errLength": {
     "message": "La lunghezza deve essere tra $P1$ e $P2$",
     "placeholders": {

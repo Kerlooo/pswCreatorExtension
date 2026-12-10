@@ -152,6 +152,48 @@
       }
     }
   },
+  "optionsTitle": {
+    "message": "Psw Creator settings"
+  },
+  "openOptions": {
+    "message": "Settings"
+  },
+  "sectionGeneral": {
+    "message": "General"
+  },
+  "clipboardClear": {
+    "message": "Clear clipboard after"
+  },
+  "clipboardClearHint": {
+    "message": "Only if it still contains the copied password"
+  },
+  "never": {
+    "message": "Never"
+  },
+  "sec30": {
+    "message": "30 seconds"
+  },
+  "sec60": {
+    "message": "1 minute"
+  },
+  "sec120": {
+    "message": "2 minutes"
+  },
+  "sec300": {
+    "message": "5 minutes"
+  },
+  "sectionShortcuts": {
+    "message": "Keyboard shortcuts"
+  },
+  "editShortcuts": {
+    "message": "Edit shortcuts"
+  },
+  "shortcutNotSet": {
+    "message": "Not set"
+  },
+  "shortcutsHintFirefox": {
+    "message": "To change them: Add-ons > gear icon > Manage Extension Shortcuts."
+  },
   "errLength": {
     "message": "Length must be between $P1$ and $P2$",
     "placeholders": {

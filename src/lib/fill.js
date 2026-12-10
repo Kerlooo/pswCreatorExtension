@@ -23,11 +23,16 @@ export function fillField(value) {
 
   setValue(el);
 
-  // Campo "conferma password": riempie anche gli altri campi password vuoti dello stesso form.
-  if (el.type === "password" && el.form) {
-    for (const other of el.form.querySelectorAll('input[type="password"]')) {
-      if (other !== el && !other.value && !other.readOnly && !other.disabled) setValue(other);
-    }
+  // Campo "conferma password": riempie il primo campo password vuoto che segue
+  // nello stesso form. Mai quelli precedenti (es. "password attuale" nei form di
+  // cambio password) né quelli marcati come password attuale.
+  const isCurrent = (input) => input.autocomplete === "current-password";
+  if (el.type === "password" && el.form && !isCurrent(el)) {
+    const fields = [...el.form.querySelectorAll('input[type="password"]')];
+    const confirm = fields
+      .slice(fields.indexOf(el) + 1)
+      .find((f) => !f.value && !f.readOnly && !f.disabled && !isCurrent(f));
+    if (confirm) setValue(confirm);
   }
   return true;
 }

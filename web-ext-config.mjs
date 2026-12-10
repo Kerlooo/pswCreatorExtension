@@ -1,0 +1,20 @@
+export default {
+  sourceDir: ".",
+  artifactsDir: "dist",
+  ignoreFiles: [
+    "node_modules",
+    "dist",
+    "test",
+    "scripts",
+    "docs",
+    "store",
+    ".github",
+    "*.md",
+    "LICENSE",
+    "package.json",
+    "package-lock.json",
+    "eslint.config.js",
+    "web-ext-config.mjs",
+  ],
+  build: { overwriteDest: true },
+};

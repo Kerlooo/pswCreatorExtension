@@ -4,7 +4,10 @@
   "version": "0.1.0",
   "description": "Genera password sicure con un click.",
   "author": "kerlo",
-  "permissions": ["storage", "clipboardWrite"],
+  "permissions": [
+    "storage",
+    "clipboardWrite"
+  ],
   "action": {
     "default_popup": "src/popup/popup.html",
     "default_title": "Genera password",
@@ -24,7 +27,12 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "psw-creator@kerlo",
-      "strict_min_version": "115.0"
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   }
 }

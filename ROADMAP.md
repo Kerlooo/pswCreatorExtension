@@ -35,7 +35,7 @@
 - [x] Controllo opzionale su Have I Been Pwned via k-anonymity (solo prefisso SHA-1)
 - [x] Cronologia delle ultime password solo in `storage.session`, disattivata di default
 
-## v1.0 - Pubblicazione
+## v1.0 - Pubblicazione (versione 1.0.0 pronta)
 
 - [x] Script di build zip/xpi con `web-ext`
 - [x] CI con GitHub Actions (test e lint)

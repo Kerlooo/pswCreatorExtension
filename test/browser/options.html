@@ -60,6 +60,15 @@
     check("elimina", mock.data.settings.profiles.length === 2 && $("profile-list").children.length === 2);
     check("messaggio vuoto nascosto", $("profiles-empty").hidden);
 
+    await until(() => $("breach-status").textContent !== "");
+    check("data breach disattivato all'inizio", $("breach-status").textContent === "Disattivato");
+    $("breach-toggle").click();
+    await until(() => $("breach-status").textContent === "Attivo");
+    check("attiva il controllo data breach", mock.permissions.granted.has("https://api.pwnedpasswords.com/*"));
+    $("breach-toggle").click();
+    await until(() => $("breach-status").textContent === "Disattivato");
+    check("disattiva il controllo data breach", mock.permissions.granted.size === 0);
+
     await until(() => $("shortcut-list").children.length === 2);
     check("elenca le scorciatoie", $("shortcut-list").textContent.includes("Alt+Shift+P"));
     check("scorciatoia non impostata", $("shortcut-list").textContent.includes("Non impostata"));

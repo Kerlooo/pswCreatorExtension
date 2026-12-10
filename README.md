@@ -23,9 +23,12 @@ Opzioni della password:
 - Svuotamento automatico degli appunti (di default dopo 1 minuto, configurabile), solo se contengono ancora la password copiata
 - Profili salvati (es. "Banca", "Wi-Fi"): si creano dal popup e si gestiscono nella pagina impostazioni
 - Verifica di una password esistente (icona scudo): riconosce password comuni, parole note, sequenze, ripetizioni, anni e leet speak; tutto calcolato in locale
+- Controllo facoltativo nei data breach noti (Have I Been Pwned), da attivare nelle impostazioni: viene inviato solo il prefisso di 5 caratteri dell'hash SHA-1 (k-anonymity)
 - Pagina impostazioni (icona ingranaggio nel popup)
 - Tasto destro su un campo: "Genera password qui" (riempie anche il campo di conferma)
 - Le opzioni vengono ricordate
+
+L'unica richiesta di rete possibile è il controllo data breach, solo se attivato e solo quando premi il pulsante.
 
 La casualità viene da `crypto.getRandomValues` con rejection sampling, quindi senza bias da modulo. Nessuna password viene salvata o inviata: solo le opzioni restano in `storage.local`. Per lo svuotamento degli appunti viene conservato temporaneamente solo l'hash SHA-256 della password copiata, in `storage.session` (memoria, cancellata alla chiusura del browser).
 

@@ -5,6 +5,7 @@ import { loadSettings, saveSettings } from "../lib/settings.js";
 import { bindForm, writeForm } from "../ui/bind.js";
 import { applyProfile, matchingProfile, upsertProfile } from "../lib/profiles.js";
 import { analyzePassword } from "../lib/strength.js";
+import { hibpEnabled, pwnedCount } from "../lib/hibp.js";
 
 const STRENGTH_COLORS = ["--s0", "--s1", "--s2", "--s3", "--s4"];
 
@@ -86,8 +87,46 @@ function showView(name) {
   if (name === "check") $("check-input").focus();
 }
 
+function setBreachResult(text = "", kind = "") {
+  const result = $("breach-result");
+  result.textContent = text;
+  result.className = `note ${kind}`;
+}
+
+async function runBreachCheck() {
+  const value = $("check-input").value;
+  if (!value) return;
+  const button = $("breach-check");
+  button.disabled = true;
+  setBreachResult(t("breachChecking"), "muted");
+  try {
+    const count = await pwnedCount(value);
+    // L'utente potrebbe aver cambiato il testo nel frattempo.
+    if ($("check-input").value !== value) return;
+    if (count > 0) setBreachResult(t("breachFound", count.toLocaleString()), "result-bad");
+    else setBreachResult(t("breachNotFound"), "result-good");
+  } catch {
+    setBreachResult(t("breachError"), "error");
+  } finally {
+    button.disabled = !$("check-input").value;
+  }
+}
+
+async function setupBreach() {
+  const enabled = await hibpEnabled();
+  $("breach-check").hidden = !enabled;
+  $("breach-setup").hidden = enabled;
+  $("breach-check").addEventListener("click", runBreachCheck);
+  $("breach-setup").addEventListener("click", () => {
+    chrome.runtime.openOptionsPage();
+    window.close();
+  });
+}
+
 function renderCheck() {
   const value = $("check-input").value;
+  setBreachResult();
+  $("breach-check").disabled = !value;
   const fill = $("check-fill");
   const label = $("check-label");
   const warnings = $("check-warnings");
@@ -223,6 +262,7 @@ async function init() {
   renderProfiles();
   setupProfiles();
   setupCheck();
+  setupBreach();
   generate();
   const view = new URLSearchParams(location.search).get("view");
   if (view) showView(view);

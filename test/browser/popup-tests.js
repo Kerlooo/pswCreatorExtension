@@ -73,6 +73,8 @@ export function runPopupTests(win) {
   setInput($("check-input"), "vT9#qL2!mZ7xR4@w");
   check("password forte riconosciuta", /^(Forte|Fortissima)/.test($("check-label").textContent)
     && $("check-warnings").children.length === 0);
+  check("senza permesso propone di attivare il controllo data breach",
+    !$("breach-setup").hidden && $("breach-check").hidden);
   click($("check-toggle"));
   check("mostra la password", $("check-input").type === "text");
   click(doc.querySelector('[data-panel="check"] [data-view="generate"]'));

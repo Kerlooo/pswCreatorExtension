@@ -2,6 +2,7 @@ import { initI18n, applyI18n, t } from "../lib/i18n.js";
 import { loadSettings, saveSettings, normalizeSettings, STORAGE_KEY } from "../lib/settings.js";
 import { bindForm, writeForm } from "../ui/bind.js";
 import { deleteProfile, renameProfile } from "../lib/profiles.js";
+import { hibpEnabled, hibpPermissions } from "../lib/hibp.js";
 
 const $ = (id) => document.getElementById(id);
 const isFirefox = typeof browser !== "undefined";
@@ -43,6 +44,27 @@ function renderProfiles() {
   });
   $("profile-list").replaceChildren(...items);
   $("profiles-empty").hidden = items.length > 0;
+}
+
+async function renderBreach() {
+  const enabled = await hibpEnabled();
+  $("breach-status").textContent = t(enabled ? "breachOn" : "breachOff");
+  $("breach-toggle").textContent = t(enabled ? "disable" : "enable");
+  $("breach-toggle").dataset.enabled = String(enabled);
+}
+
+function setupBreach() {
+  $("breach-toggle").addEventListener("click", async () => {
+    const enabled = $("breach-toggle").dataset.enabled === "true";
+    try {
+      // La richiesta deve partire direttamente dal click dell'utente.
+      if (enabled) await chrome.permissions.remove(hibpPermissions());
+      else await chrome.permissions.request(hibpPermissions());
+    } catch (err) {
+      console.warn("permesso non modificato:", err);
+    }
+    renderBreach();
+  });
 }
 
 async function renderShortcuts() {
@@ -103,6 +125,8 @@ async function init() {
     // fuori dall'estensione
   }
   renderShortcuts();
+  setupBreach();
+  renderBreach();
 }
 
 init();

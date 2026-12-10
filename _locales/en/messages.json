@@ -11,6 +11,9 @@
   "actionTitle": {
     "message": "Generate password"
   },
+  "menuFill": {
+    "message": "Generate password here"
+  },
   "passwordLabel": {
     "message": "Generated password"
   },

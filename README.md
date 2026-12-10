@@ -10,6 +10,7 @@ Estensione browser (Manifest V3) per generare password sicure. Funziona su Chrom
 - Almeno un carattere per ogni set selezionato
 - Indicatore di forza basato sull'entropia
 - Copia negli appunti
+- Tasto destro su un campo: "Genera password qui" (riempie anche il campo di conferma)
 - Le opzioni vengono ricordate
 
 La casualità viene da `crypto.getRandomValues` con rejection sampling, quindi senza bias da modulo. Nessuna password viene salvata o inviata: solo le opzioni restano in `storage.local`.
@@ -25,11 +26,12 @@ La casualità viene da `crypto.getRandomValues` con rejection sampling, quindi s
 
 ```
 manifest.json         configurazione dell'estensione
-src/generator.js      logica di generazione (testata)
+src/lib/              logica: generatori, impostazioni, traduzioni
+src/background.js     menu contestuale e scorciatoie
 src/popup/            interfaccia del popup
 icons/                icone PNG
 scripts/make-icons.js rigenera le icone
-test/                 test del generatore
+test/                 test (node) e test/browser/ (pagine da aprire nel browser)
 ```
 
 ## Installazione in sviluppo

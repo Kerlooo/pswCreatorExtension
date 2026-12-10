@@ -7,12 +7,16 @@
 </head>
 <body>
   <main>
+    <section class="view" data-panel="generate">
     <div class="topbar">
       <div class="segmented" role="tablist" id="modes">
         <button type="button" role="tab" data-mode="password" data-i18n="modePassword"></button>
         <button type="button" role="tab" data-mode="passphrase" data-i18n="modePassphrase"></button>
         <button type="button" role="tab" data-mode="pin" data-i18n="modePin"></button>
       </div>
+      <button type="button" class="icon-btn ghost" data-view="check" data-i18n-title="checkTitle" data-i18n-aria-label="checkTitle">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+      </button>
       <button type="button" id="open-options" class="icon-btn ghost" data-i18n-title="openOptions" data-i18n-aria-label="openOptions">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.59.24-1.13.56-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.66 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.54c.05.24.26.42.5.42h3.84c.24 0 .45-.18.5-.42l.36-2.54c.59-.24 1.13-.56 1.63-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
       </button>
@@ -40,7 +44,7 @@
     </div>
 
     <div class="strength">
-      <div class="bar"><span id="strength-fill"></span></div>
+      <div class="bar"><span id="strength-fill" class="fill"></span></div>
       <span id="strength-label"></span>
     </div>
 
@@ -105,6 +109,28 @@
     </section>
 
     <p id="error" class="error" hidden></p>
+    </section>
+
+    <section class="view" data-panel="check" hidden>
+      <div class="view-head">
+        <button type="button" class="icon-btn ghost" data-view="generate" data-i18n-title="back" data-i18n-aria-label="back">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        </button>
+        <h1 data-i18n="checkTitle"></h1>
+      </div>
+      <div class="output">
+        <input type="password" id="check-input" class="check-input" autocomplete="off" spellcheck="false" data-i18n-placeholder="checkPlaceholder" data-i18n-aria-label="checkPlaceholder">
+        <button type="button" id="check-toggle" class="icon-btn" aria-pressed="false" data-i18n-title="showHide" data-i18n-aria-label="showHide">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+        </button>
+      </div>
+      <div class="strength">
+        <div class="bar"><span id="check-fill" class="fill"></span></div>
+        <span id="check-label"></span>
+      </div>
+      <ul id="check-warnings" class="warnings"></ul>
+      <p class="note muted" data-i18n="checkPrivacy"></p>
+    </section>
   </main>
   <script type="module" src="popup.js"></script>
 </body>

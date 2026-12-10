@@ -1,0 +1,67 @@
+// Test di interazione del popup, eseguiti dentro un iframe da popup.html.
+export function runPopupTests(win) {
+  const doc = win.document;
+  const $ = (id) => doc.getElementById(id);
+  const results = [];
+  const check = (name, ok) => results.push(`${ok ? "OK  " : "FAIL"} ${name}`);
+  const click = (node) => node.dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
+  const value = () => $("password").textContent;
+  const mode = (m) => click(doc.querySelector(`[data-mode="${m}"]`));
+  const setInput = (node, v) => {
+    node.value = v;
+    node.dispatchEvent(new win.Event("input", { bubbles: true }));
+  };
+
+  check("genera una password all'apertura", value().length === 20);
+
+  const before = value();
+  click($("regenerate"));
+  check("rigenera cambia il valore", value() !== before);
+
+  click(doc.querySelector('[data-presets="password.length"] [data-value="32"]'));
+  check("preset 32", value().length === 32);
+
+  setInput($("pw-length"), "8");
+  check("slider lunghezza", value().length === 8 && doc.querySelector('[data-show="password.length"]').textContent === "8");
+
+  mode("pin");
+  check("modalità PIN", /^\d{6}$/.test(value()));
+  check("sezione PIN visibile", !doc.querySelector('[data-section="pin"]').hidden
+    && doc.querySelector('[data-section="password"]').hidden);
+
+  mode("passphrase");
+  check("modalità passphrase", value().split("-").length === 6);
+
+  mode("password");
+  const symbols = doc.querySelector('[data-bind="password.symbols"]');
+  symbols.checked = false;
+  symbols.dispatchEvent(new win.Event("change", { bubbles: true }));
+  check("campo simboli nascosto senza simboli", doc.querySelector(".symbols-input").hidden);
+  symbols.checked = true;
+  symbols.dispatchEvent(new win.Event("change", { bubbles: true }));
+  setInput(doc.querySelector(".symbols-input"), "#");
+  setInput($("pw-length"), "60");
+  check("simboli personalizzati", /^[A-Za-z0-9#]+$/.test(value()) && value().includes("#"));
+
+  // Profili
+  check("profilo personalizzato all'inizio", $("profile-select").value === "");
+  click($("profile-save"));
+  check("form profilo aperto", !$("profile-form").hidden);
+  $("profile-name").value = "Banca";
+  $("profile-form").requestSubmit();
+  check("profilo salvato e selezionato",
+    $("profile-select").options.length === 2 && $("profile-select").selectedOptions[0].textContent === "Banca");
+  check("form profilo chiuso", $("profile-form").hidden);
+
+  mode("pin");
+  check("cambiando opzioni torna a personalizzato", $("profile-select").value === "");
+
+  $("profile-select").value = $("profile-select").options[1].value;
+  $("profile-select").dispatchEvent(new win.Event("change", { bubbles: true }));
+  check("applica il profilo", value().length === 60 && !doc.querySelector('[data-section="password"]').hidden);
+
+  setInput($("pw-length"), "200");
+  check("nessun errore con valori dello slider", $("error").hidden);
+
+  return results;
+}

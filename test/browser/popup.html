@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Test popup</title>
+<!-- Apri con un server locale (python3 -m http.server) e controlla l'esito a schermo. -->
+<style>
+  body { display: flex; gap: 16px; font: 13px monospace; }
+  iframe { width: 340px; height: 640px; border: 1px solid #ccc; }
+</style>
+<iframe id="frame" src="../../src/popup/popup.html?lang=it"></iframe>
+<pre id="out">in esecuzione...</pre>
+<script type="module">
+  import { runPopupTests } from "./popup-tests.js";
+  const frame = document.getElementById("frame");
+  const run = () => {
+    const results = runPopupTests(frame.contentWindow);
+    document.getElementById("out").textContent = results.join("\n");
+    document.title = results.some((r) => r.startsWith("FAIL")) ? "FAIL" : "PASS";
+  };
+  // Il popup si inizializza in modo asincrono: attende che il valore sia generato.
+  const wait = () => (frame.contentDocument?.getElementById("password")?.textContent ? run() : setTimeout(wait, 20));
+  wait();
+</script>

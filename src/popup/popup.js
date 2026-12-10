@@ -4,6 +4,7 @@ import { generate as generateValue } from "../lib/generate.js";
 import { loadSettings, saveSettings } from "../lib/settings.js";
 import { bindForm, writeForm } from "../ui/bind.js";
 import { applyProfile, matchingProfile, upsertProfile } from "../lib/profiles.js";
+import { analyzePassword } from "../lib/strength.js";
 
 const STRENGTH_COLORS = ["--s0", "--s1", "--s2", "--s3", "--s4"];
 
@@ -68,11 +69,52 @@ function renderMode() {
   }
 }
 
+function renderBar(fill, label, bits, level = strengthLevel(bits)) {
+  fill.style.width = `${((level + 1) / 5) * 100}%`;
+  fill.style.background = `var(${STRENGTH_COLORS[level]})`;
+  label.textContent = t("strengthBits", t(`strength${level}`), bits);
+}
+
 function renderStrength(bits) {
-  const level = strengthLevel(bits);
-  el.strengthFill.style.width = `${((level + 1) / 5) * 100}%`;
-  el.strengthFill.style.background = `var(${STRENGTH_COLORS[level]})`;
-  el.strengthLabel.textContent = t("strengthBits", t(`strength${level}`), bits);
+  renderBar(el.strengthFill, el.strengthLabel, bits);
+}
+
+function showView(name) {
+  for (const panel of document.querySelectorAll("[data-panel]")) {
+    panel.hidden = panel.dataset.panel !== name;
+  }
+  if (name === "check") $("check-input").focus();
+}
+
+function renderCheck() {
+  const value = $("check-input").value;
+  const fill = $("check-fill");
+  const label = $("check-label");
+  const warnings = $("check-warnings");
+  if (!value) {
+    fill.style.width = "0";
+    label.textContent = "";
+    warnings.replaceChildren();
+    return;
+  }
+  const result = analyzePassword(value);
+  renderBar(fill, label, result.bits, result.level);
+  warnings.replaceChildren(...result.warnings.map((code) => {
+    const li = document.createElement("li");
+    li.textContent = t(code);
+    return li;
+  }));
+}
+
+function setupCheck() {
+  const input = $("check-input");
+  const toggle = $("check-toggle");
+  input.addEventListener("input", renderCheck);
+  toggle.addEventListener("click", () => {
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    toggle.setAttribute("aria-pressed", String(show));
+  });
 }
 
 function generate() {
@@ -180,7 +222,10 @@ async function init() {
   renderDependent();
   renderProfiles();
   setupProfiles();
+  setupCheck();
   generate();
+  const view = new URLSearchParams(location.search).get("view");
+  if (view) showView(view);
 
   bindForm(document, settings, onSettingsChange);
   el.modes.addEventListener("click", (event) => {
@@ -191,6 +236,10 @@ async function init() {
     onSettingsChange();
   });
   el.regenerate.addEventListener("click", generate);
+  document.addEventListener("click", (event) => {
+    const view = event.target.closest("[data-view]")?.dataset.view;
+    if (view) showView(view);
+  });
   $("open-options").addEventListener("click", () => {
     chrome.runtime.openOptionsPage();
     window.close();

@@ -63,5 +63,20 @@ export function runPopupTests(win) {
   setInput($("pw-length"), "200");
   check("nessun errore con valori dello slider", $("error").hidden);
 
+  // Verifica
+  click(doc.querySelector('[data-view="check"]'));
+  check("apre la vista verifica", !doc.querySelector('[data-panel="check"]').hidden
+    && doc.querySelector('[data-panel="generate"]').hidden);
+  setInput($("check-input"), "Juventus2024!");
+  check("password debole riconosciuta", $("check-label").textContent.startsWith("Debole"));
+  check("mostra gli avvisi", $("check-warnings").children.length >= 2);
+  setInput($("check-input"), "vT9#qL2!mZ7xR4@w");
+  check("password forte riconosciuta", /^(Forte|Fortissima)/.test($("check-label").textContent)
+    && $("check-warnings").children.length === 0);
+  click($("check-toggle"));
+  check("mostra la password", $("check-input").type === "text");
+  click(doc.querySelector('[data-panel="check"] [data-view="generate"]'));
+  check("torna al generatore", !doc.querySelector('[data-panel="generate"]').hidden);
+
   return results;
 }

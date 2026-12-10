@@ -90,6 +90,23 @@ export const MESSAGES = {
     "To change them: Add-ons > gear icon > Manage Extension Shortcuts.",
   ],
 
+  back: ["Indietro", "Back"],
+  checkTitle: ["Verifica una password", "Check a password"],
+  checkPlaceholder: ["Scrivi o incolla una password", "Type or paste a password"],
+  showHide: ["Mostra o nascondi", "Show or hide"],
+  checkPrivacy: [
+    "Stima calcolata sul dispositivo: la password non viene inviata da nessuna parte.",
+    "Estimated on your device: the password is not sent anywhere.",
+  ],
+  warnCommon: ["È una delle password più usate", "This is one of the most common passwords"],
+  warnCommonWord: ["Contiene una parola o un nome molto comune", "Contains a very common word or name"],
+  warnSequence: ["Contiene una sequenza (abc, 123)", "Contains a sequence (abc, 123)"],
+  warnRepeat: ["Contiene caratteri ripetuti (aaa)", "Contains repeated characters (aaa)"],
+  warnKeyboard: ["Contiene una sequenza della tastiera (qwerty, asdf)", "Contains a keyboard pattern (qwerty, asdf)"],
+  warnYear: ["Contiene un anno, facile da indovinare", "Contains a year, easy to guess"],
+  warnShort: ["È troppo corta: usa almeno 12 caratteri", "Too short: use at least 12 characters"],
+  warnOneClass: ["Usa un solo tipo di carattere", "Uses only one type of character"],
+
   errLength: ["La lunghezza deve essere tra $1 e $2", "Length must be between $1 and $2"],
   errNoCharset: ["Seleziona almeno un set di caratteri", "Select at least one character set"],
 };

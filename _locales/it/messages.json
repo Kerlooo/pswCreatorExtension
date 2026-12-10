@@ -251,6 +251,45 @@
   "shortcutsHintFirefox": {
     "message": "Per modificarle: Componenti aggiuntivi > icona ingranaggio > Gestisci scorciatoie."
   },
+  "back": {
+    "message": "Indietro"
+  },
+  "checkTitle": {
+    "message": "Verifica una password"
+  },
+  "checkPlaceholder": {
+    "message": "Scrivi o incolla una password"
+  },
+  "showHide": {
+    "message": "Mostra o nascondi"
+  },
+  "checkPrivacy": {
+    "message": "Stima calcolata sul dispositivo: la password non viene inviata da nessuna parte."
+  },
+  "warnCommon": {
+    "message": "È una delle password più usate"
+  },
+  "warnCommonWord": {
+    "message": "Contiene una parola o un nome molto comune"
+  },
+  "warnSequence": {
+    "message": "Contiene una sequenza (abc, 123)"
+  },
+  "warnRepeat": {
+    "message": "Contiene caratteri ripetuti (aaa)"
+  },
+  "warnKeyboard": {
+    "message": "Contiene una sequenza della tastiera (qwerty, asdf)"
+  },
+  "warnYear": {
+    "message": "Contiene un anno, facile da indovinare"
+  },
+  "warnShort": {
+    "message": "È troppo corta: usa almeno 12 caratteri"
+  },
+  "warnOneClass": {
+    "message": "Usa un solo tipo di carattere"
+  },
   "errLength": {
     "message": "La lunghezza deve essere tra $P1$ e $P2$",
     "placeholders": {

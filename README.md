@@ -22,6 +22,7 @@ Opzioni della password:
 - Scorciatoie: `Alt+Shift+P` apre il popup, `Alt+Shift+O` copia subito una password nuova (modificabili da `chrome://extensions/shortcuts` o da Firefox > Componenti aggiuntivi > Gestisci scorciatoie)
 - Svuotamento automatico degli appunti (di default dopo 1 minuto, configurabile), solo se contengono ancora la password copiata
 - Profili salvati (es. "Banca", "Wi-Fi"): si creano dal popup e si gestiscono nella pagina impostazioni
+- Verifica di una password esistente (icona scudo): riconosce password comuni, parole note, sequenze, ripetizioni, anni e leet speak; tutto calcolato in locale
 - Pagina impostazioni (icona ingranaggio nel popup)
 - Tasto destro su un campo: "Genera password qui" (riempie anche il campo di conferma)
 - Le opzioni vengono ricordate

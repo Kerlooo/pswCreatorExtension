@@ -251,6 +251,45 @@
   "shortcutsHintFirefox": {
     "message": "To change them: Add-ons > gear icon > Manage Extension Shortcuts."
   },
+  "back": {
+    "message": "Back"
+  },
+  "checkTitle": {
+    "message": "Check a password"
+  },
+  "checkPlaceholder": {
+    "message": "Type or paste a password"
+  },
+  "showHide": {
+    "message": "Show or hide"
+  },
+  "checkPrivacy": {
+    "message": "Estimated on your device: the password is not sent anywhere."
+  },
+  "warnCommon": {
+    "message": "This is one of the most common passwords"
+  },
+  "warnCommonWord": {
+    "message": "Contains a very common word or name"
+  },
+  "warnSequence": {
+    "message": "Contains a sequence (abc, 123)"
+  },
+  "warnRepeat": {
+    "message": "Contains repeated characters (aaa)"
+  },
+  "warnKeyboard": {
+    "message": "Contains a keyboard pattern (qwerty, asdf)"
+  },
+  "warnYear": {
+    "message": "Contains a year, easy to guess"
+  },
+  "warnShort": {
+    "message": "Too short: use at least 12 characters"
+  },
+  "warnOneClass": {
+    "message": "Uses only one type of character"
+  },
   "errLength": {
     "message": "Length must be between $P1$ and $P2$",
     "placeholders": {

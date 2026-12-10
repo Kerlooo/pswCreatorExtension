@@ -1,3 +1,5 @@
+import { randomInt, pick, shuffle } from "./random.js";
+
 export const CHARSETS = {
   lower: "abcdefghijklmnopqrstuvwxyz",
   upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
@@ -18,21 +20,6 @@ export const DEFAULT_OPTIONS = {
 
 export const MIN_LENGTH = 4;
 export const MAX_LENGTH = 128;
-
-// Intero uniforme in [0, max) senza bias da modulo.
-export function randomInt(max) {
-  if (!Number.isInteger(max) || max <= 0 || max > 2 ** 32) {
-    throw new RangeError("max fuori range");
-  }
-  const limit = 2 ** 32 - (2 ** 32 % max);
-  const buf = new Uint32Array(1);
-  let value;
-  do {
-    crypto.getRandomValues(buf);
-    value = buf[0];
-  } while (value >= limit);
-  return value % max;
-}
 
 export function activeSets(options) {
   const strip = (s) =>
@@ -56,17 +43,13 @@ export function generatePassword(opts = {}) {
   const pool = sets.join("");
 
   // Almeno un carattere per ogni set selezionato, il resto dal pool completo.
-  const chars = sets.map((s) => s[randomInt(s.length)]);
+  const chars = sets.map((s) => pick(s));
   while (chars.length < length) {
     chars.push(pool[randomInt(pool.length)]);
   }
 
-  // Fisher-Yates per non lasciare i caratteri garantiti in testa.
-  for (let i = chars.length - 1; i > 0; i--) {
-    const j = randomInt(i + 1);
-    [chars[i], chars[j]] = [chars[j], chars[i]];
-  }
-  return chars.join("");
+  // Mescola per non lasciare i caratteri garantiti in testa.
+  return shuffle(chars).join("");
 }
 
 export function entropyBits(options) {

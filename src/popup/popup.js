@@ -3,7 +3,7 @@ import {
   generatePassword,
   entropyBits,
   strengthLabel,
-} from "../generator.js";
+} from "../lib/password.js";
 
 const STORAGE_KEY = "options";
 const STRENGTH_COLORS = ["--s0", "--s1", "--s2", "--s3", "--s4"];

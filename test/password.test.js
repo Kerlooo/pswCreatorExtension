@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import {
   CHARSETS,
   AMBIGUOUS,
-  randomInt,
   generatePassword,
   entropyBits,
   strengthLabel,
-} from "../src/generator.js";
+} from "../src/lib/password.js";
+import { randomInt, shuffle } from "../src/lib/random.js";
 
 test("randomInt resta nel range", () => {
   for (let i = 0; i < 2000; i++) {
@@ -19,6 +19,11 @@ test("randomInt resta nel range", () => {
 test("randomInt rifiuta input non validi", () => {
   assert.throws(() => randomInt(0), RangeError);
   assert.throws(() => randomInt(1.5), RangeError);
+});
+
+test("shuffle mantiene gli elementi", () => {
+  const a = [1, 2, 3, 4, 5, 6];
+  assert.deepEqual([...shuffle([...a])].sort(), a);
 });
 
 test("lunghezza rispettata", () => {

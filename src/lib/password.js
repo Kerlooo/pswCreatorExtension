@@ -59,10 +59,11 @@ export function entropyBits(options) {
   return Math.round(options.length * Math.log2(poolSize));
 }
 
-export function strengthLabel(bits) {
-  if (bits < 40) return { level: 0, label: "Debole" };
-  if (bits < 60) return { level: 1, label: "Discreta" };
-  if (bits < 80) return { level: 2, label: "Buona" };
-  if (bits < 110) return { level: 3, label: "Forte" };
-  return { level: 4, label: "Fortissima" };
+// Livello 0-4 in base ai bit di entropia.
+export function strengthLevel(bits) {
+  if (bits < 40) return 0;
+  if (bits < 60) return 1;
+  if (bits < 80) return 2;
+  if (bits < 110) return 3;
+  return 4;
 }

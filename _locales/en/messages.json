@@ -1,0 +1,87 @@
+{
+  "langCode": {
+    "message": "en"
+  },
+  "extName": {
+    "message": "Psw Creator"
+  },
+  "extDescription": {
+    "message": "Generate strong passwords in one click."
+  },
+  "actionTitle": {
+    "message": "Generate password"
+  },
+  "passwordLabel": {
+    "message": "Generated password"
+  },
+  "regenerate": {
+    "message": "Regenerate"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "copyFailed": {
+    "message": "Copy failed, use Ctrl+C"
+  },
+  "length": {
+    "message": "Length"
+  },
+  "upper": {
+    "message": "Uppercase (A-Z)"
+  },
+  "lower": {
+    "message": "Lowercase (a-z)"
+  },
+  "digits": {
+    "message": "Numbers (0-9)"
+  },
+  "symbols": {
+    "message": "Symbols (!@#...)"
+  },
+  "excludeAmbiguous": {
+    "message": "Exclude ambiguous characters (Il1O0)"
+  },
+  "strength0": {
+    "message": "Weak"
+  },
+  "strength1": {
+    "message": "Fair"
+  },
+  "strength2": {
+    "message": "Good"
+  },
+  "strength3": {
+    "message": "Strong"
+  },
+  "strength4": {
+    "message": "Very strong"
+  },
+  "strengthBits": {
+    "message": "$P1$ ($P2$ bits)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errLength": {
+    "message": "Length must be between $P1$ and $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errNoCharset": {
+    "message": "Select at least one character set"
+  }
+}

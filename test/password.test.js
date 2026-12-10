@@ -5,7 +5,7 @@ import {
   AMBIGUOUS,
   generatePassword,
   entropyBits,
-  strengthLabel,
+  strengthLevel,
 } from "../src/lib/password.js";
 import { randomInt, shuffle } from "../src/lib/random.js";
 
@@ -84,6 +84,6 @@ test("distribuzione approssimativamente uniforme", () => {
 
 test("entropia e livello", () => {
   assert.equal(entropyBits({ length: 10, upper: false, digits: false, symbols: false }), 47);
-  assert.equal(strengthLabel(30).label, "Debole");
-  assert.equal(strengthLabel(128).label, "Fortissima");
+  assert.equal(strengthLevel(30), 0);
+  assert.equal(strengthLevel(128), 4);
 });

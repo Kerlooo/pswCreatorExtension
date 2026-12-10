@@ -1,4 +1,5 @@
-import { strengthLabel } from "../lib/password.js";
+import { strengthLevel, MIN_LENGTH, MAX_LENGTH } from "../lib/password.js";
+import { initI18n, applyI18n, t } from "../lib/i18n.js";
 import { generate as generateValue } from "../lib/generate.js";
 import { loadSettings, saveSettings } from "../lib/settings.js";
 
@@ -32,10 +33,10 @@ function writeForm() {
 }
 
 function renderStrength(bits) {
-  const { level, label } = strengthLabel(bits);
+  const level = strengthLevel(bits);
   el.strengthFill.style.width = `${((level + 1) / 5) * 100}%`;
   el.strengthFill.style.background = `var(${STRENGTH_COLORS[level]})`;
-  el.strengthLabel.textContent = `${label} (${bits} bit)`;
+  el.strengthLabel.textContent = t("strengthBits", t(`strength${level}`), bits);
 }
 
 function generate() {
@@ -48,11 +49,11 @@ function generate() {
     el.copy.disabled = false;
   } catch (err) {
     el.password.value = "";
-    el.error.textContent = err.message;
+    el.error.textContent = err.code ? t(err.code, MIN_LENGTH, MAX_LENGTH) : err.message;
     el.error.hidden = false;
     el.copy.disabled = true;
   }
-  el.copy.textContent = "Copia";
+  el.copy.textContent = t("copy");
   renderStrength(bits);
 }
 
@@ -60,10 +61,10 @@ async function copy() {
   if (!el.password.value) return;
   try {
     await navigator.clipboard.writeText(el.password.value);
-    el.copy.textContent = "Copiata";
+    el.copy.textContent = t("copied");
   } catch {
     el.password.select();
-    el.copy.textContent = "Copia non riuscita, usa Ctrl+C";
+    el.copy.textContent = t("copyFailed");
   }
 }
 
@@ -75,6 +76,8 @@ function onChange() {
 }
 
 async function init() {
+  await initI18n();
+  applyI18n();
   settings = await loadSettings();
   options = settings.password;
   writeForm();

@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Psw Creator",
+  "name": "__MSG_extName__",
   "version": "0.1.0",
-  "description": "Genera password sicure con un click.",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
   "author": "kerlo",
   "permissions": [
     "storage",
@@ -10,7 +11,7 @@
   ],
   "action": {
     "default_popup": "src/popup/popup.html",
-    "default_title": "Genera password",
+    "default_title": "__MSG_actionTitle__",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",

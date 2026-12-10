@@ -45,8 +45,18 @@ export function createChromeMock(initial = {}) {
     },
     tabs: { create() {} },
     permissions: {
-      contains: async () => false,
-      request: async () => false,
+      granted: new Set(),
+      async contains({ origins = [] }) {
+        return origins.every((o) => this.granted.has(o));
+      },
+      async request({ origins = [] }) {
+        origins.forEach((o) => this.granted.add(o));
+        return true;
+      },
+      async remove({ origins = [] }) {
+        origins.forEach((o) => this.granted.delete(o));
+        return true;
+      },
     },
   };
 }

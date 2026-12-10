@@ -117,6 +117,12 @@
   "symbols": {
     "message": "Symbols (!@#...)"
   },
+  "customSymbolsPlaceholder": {
+    "message": "Only these symbols (empty = all)"
+  },
+  "customSymbolsHint": {
+    "message": "Use only these symbols, useful for sites with restrictions"
+  },
   "excludeAmbiguous": {
     "message": "Exclude ambiguous characters (Il1O0)"
   },

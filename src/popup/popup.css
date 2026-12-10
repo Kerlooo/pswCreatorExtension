@@ -74,7 +74,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 
 .strength { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
 .bar { flex: 1; height: 6px; border-radius: 3px; background: var(--field); overflow: hidden; }
-#strength-fill { display: block; height: 100%; width: 0; transition: width 0.15s, background 0.15s; }
+#strength-fill { display: block; height: 100%; width: 0; }
 #strength-label { min-width: 110px; text-align: right; }
 
 .options { display: grid; gap: 8px; padding-top: 4px; border-top: 1px solid var(--border); }

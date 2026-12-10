@@ -11,6 +11,12 @@
   "actionTitle": {
     "message": "Genera password"
   },
+  "cmdOpen": {
+    "message": "Apri il generatore"
+  },
+  "cmdCopy": {
+    "message": "Copia subito una nuova password"
+  },
   "menuFill": {
     "message": "Genera password qui"
   },

@@ -57,11 +57,21 @@ function generate() {
   renderStrength(bits);
 }
 
+// Avvisa il background, che programma lo svuotamento degli appunti.
+function notifyCopied(text) {
+  try {
+    chrome.runtime.sendMessage({ type: "copied", text }).catch(() => {});
+  } catch {
+    // pagina aperta fuori dall'estensione
+  }
+}
+
 async function copy() {
   if (!el.password.value) return;
   try {
     await navigator.clipboard.writeText(el.password.value);
     el.copy.textContent = t("copied");
+    notifyCopied(el.password.value);
   } catch {
     el.password.select();
     el.copy.textContent = t("copyFailed");

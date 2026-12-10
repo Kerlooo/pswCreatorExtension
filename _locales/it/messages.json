@@ -1,0 +1,87 @@
+{
+  "langCode": {
+    "message": "it"
+  },
+  "extName": {
+    "message": "Psw Creator"
+  },
+  "extDescription": {
+    "message": "Genera password sicure con un click."
+  },
+  "actionTitle": {
+    "message": "Genera password"
+  },
+  "passwordLabel": {
+    "message": "Password generata"
+  },
+  "regenerate": {
+    "message": "Rigenera"
+  },
+  "copy": {
+    "message": "Copia"
+  },
+  "copied": {
+    "message": "Copiata"
+  },
+  "copyFailed": {
+    "message": "Copia non riuscita, usa Ctrl+C"
+  },
+  "length": {
+    "message": "Lunghezza"
+  },
+  "upper": {
+    "message": "Maiuscole (A-Z)"
+  },
+  "lower": {
+    "message": "Minuscole (a-z)"
+  },
+  "digits": {
+    "message": "Numeri (0-9)"
+  },
+  "symbols": {
+    "message": "Simboli (!@#...)"
+  },
+  "excludeAmbiguous": {
+    "message": "Escludi caratteri ambigui (Il1O0)"
+  },
+  "strength0": {
+    "message": "Debole"
+  },
+  "strength1": {
+    "message": "Discreta"
+  },
+  "strength2": {
+    "message": "Buona"
+  },
+  "strength3": {
+    "message": "Forte"
+  },
+  "strength4": {
+    "message": "Fortissima"
+  },
+  "strengthBits": {
+    "message": "$P1$ ($P2$ bit)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errLength": {
+    "message": "La lunghezza deve essere tra $P1$ e $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errNoCharset": {
+    "message": "Seleziona almeno un set di caratteri"
+  }
+}

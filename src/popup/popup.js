@@ -1,11 +1,6 @@
-import {
-  DEFAULT_OPTIONS,
-  generatePassword,
-  entropyBits,
-  strengthLabel,
-} from "../lib/password.js";
+import { generatePassword, entropyBits, strengthLabel } from "../lib/password.js";
+import { loadSettings, saveSettings } from "../lib/settings.js";
 
-const STORAGE_KEY = "options";
 const STRENGTH_COLORS = ["--s0", "--s1", "--s2", "--s3", "--s4"];
 const CHECKBOXES = ["upper", "lower", "digits", "symbols", "excludeAmbiguous"];
 
@@ -21,20 +16,8 @@ const el = {
   error: $("error"),
 };
 
-let options = { ...DEFAULT_OPTIONS };
-
-async function loadOptions() {
-  try {
-    const stored = await chrome.storage.local.get(STORAGE_KEY);
-    return { ...DEFAULT_OPTIONS, ...stored[STORAGE_KEY] };
-  } catch {
-    return { ...DEFAULT_OPTIONS };
-  }
-}
-
-function saveOptions() {
-  chrome.storage.local.set({ [STORAGE_KEY]: options }).catch(() => {});
-}
+let settings;
+let options;
 
 function readForm() {
   options.length = Number(el.length.value);
@@ -84,12 +67,13 @@ async function copy() {
 function onChange() {
   readForm();
   el.lengthValue.textContent = options.length;
-  saveOptions();
+  saveSettings(settings);
   generate();
 }
 
 async function init() {
-  options = await loadOptions();
+  settings = await loadSettings();
+  options = settings.password;
   writeForm();
   generate();
 

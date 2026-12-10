@@ -7,6 +7,8 @@ const LEGACY_KEY = "options";
 export const DEFAULT_SETTINGS = {
   mode: "password",
   password: { ...PASSWORD_DEFAULTS },
+  // Secondi dopo cui svuotare gli appunti (0 = mai).
+  clipboardClearSeconds: 60,
 };
 
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);

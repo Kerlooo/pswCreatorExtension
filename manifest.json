@@ -8,6 +8,9 @@
   "permissions": [
     "storage",
     "clipboardWrite",
+    "clipboardRead",
+    "alarms",
+    "offscreen",
     "contextMenus",
     "scripting",
     "activeTab"
@@ -44,6 +47,20 @@
           "none"
         ]
       }
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "__MSG_cmdOpen__"
+    },
+    "copy-password": {
+      "suggested_key": {
+        "default": "Alt+Shift+O"
+      },
+      "description": "__MSG_cmdCopy__"
     }
   }
 }

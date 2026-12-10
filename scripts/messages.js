@@ -7,6 +7,8 @@ export const MESSAGES = {
   extDescription: ["Genera password sicure con un click.", "Generate strong passwords in one click."],
   actionTitle: ["Genera password", "Generate password"],
 
+  cmdOpen: ["Apri il generatore", "Open the generator"],
+  cmdCopy: ["Copia subito una nuova password", "Copy a new password right away"],
   menuFill: ["Genera password qui", "Generate password here"],
 
   passwordLabel: ["Password generata", "Generated password"],

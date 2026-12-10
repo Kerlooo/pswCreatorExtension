@@ -17,17 +17,27 @@ export const DEFAULT_OPTIONS = {
   digits: true,
   symbols: true,
   excludeAmbiguous: false,
+  // Se non vuoto sostituisce CHARSETS.symbols (alcuni siti accettano solo certi simboli).
+  customSymbols: "",
 };
 
 export const MIN_LENGTH = 4;
 export const MAX_LENGTH = 128;
 
+// Tiene solo simboli stampabili non alfanumerici, senza spazi né duplicati.
+export function cleanSymbols(text) {
+  return [...new Set([...String(text ?? "")].filter((c) => /^[^\p{L}\p{N}\s\p{C}]$/u.test(c)))].join("");
+}
+
 export function activeSets(options) {
   const strip = (s) =>
     options.excludeAmbiguous ? [...s].filter((c) => !AMBIGUOUS.includes(c)).join("") : s;
-  return Object.keys(CHARSETS)
+  const charsets = { ...CHARSETS };
+  const custom = cleanSymbols(options.customSymbols);
+  if (custom) charsets.symbols = custom;
+  return Object.keys(charsets)
     .filter((key) => options[key])
-    .map((key) => strip(CHARSETS[key]))
+    .map((key) => strip(charsets[key]))
     .filter((s) => s.length > 0);
 }
 

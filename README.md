@@ -14,7 +14,7 @@ Opzioni della password:
 
 - Lunghezza da 4 a 128 caratteri, con preset rapidi 12 / 16 / 24 / 32
 - Anteprima con numeri e simboli colorati
-- Set selezionabili: maiuscole, minuscole, numeri, simboli
+- Set selezionabili: maiuscole, minuscole, numeri, simboli (con elenco di simboli personalizzabile)
 - Esclusione dei caratteri ambigui (`I l 1 O 0 o`)
 - Almeno un carattere per ogni set selezionato
 - Indicatore di forza basato sull'entropia

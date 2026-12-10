@@ -117,6 +117,12 @@
   "symbols": {
     "message": "Simboli (!@#...)"
   },
+  "customSymbolsPlaceholder": {
+    "message": "Solo questi simboli (vuoto = tutti)"
+  },
+  "customSymbolsHint": {
+    "message": "Usa solo questi simboli, utile per siti con restrizioni"
+  },
   "excludeAmbiguous": {
     "message": "Escludi caratteri ambigui (Il1O0)"
   },

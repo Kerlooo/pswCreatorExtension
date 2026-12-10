@@ -134,3 +134,14 @@ input[type="checkbox"] { accent-color: var(--accent); margin: 0; }
 .error { margin: 0; color: var(--s0); font-size: 12px; }
 
 [hidden] { display: none !important; }
+
+.symbols-input {
+  margin-left: 24px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--fg);
+  font: 13px ui-monospace, monospace;
+}
+.symbols-input::placeholder { font-family: system-ui, sans-serif; }

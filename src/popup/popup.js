@@ -114,7 +114,12 @@ async function copy() {
   }
 }
 
+function renderDependent() {
+  document.querySelector(".symbols-input").hidden = !settings.password.symbols;
+}
+
 function onSettingsChange() {
+  renderDependent();
   saveSettings(settings);
   generate();
 }
@@ -128,6 +133,7 @@ async function init() {
 
   writeForm(document, settings);
   renderMode();
+  renderDependent();
   generate();
 
   bindForm(document, settings, onSettingsChange);

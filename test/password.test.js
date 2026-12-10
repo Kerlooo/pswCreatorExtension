@@ -4,6 +4,7 @@ import {
   CHARSETS,
   AMBIGUOUS,
   generatePassword,
+  cleanSymbols,
   entropyBits,
   strengthLevel,
 } from "../src/lib/password.js";
@@ -86,4 +87,23 @@ test("entropia e livello", () => {
   assert.equal(entropyBits({ length: 10, upper: false, digits: false, symbols: false }), 47);
   assert.equal(strengthLevel(30), 0);
   assert.equal(strengthLevel(128), 4);
+});
+
+test("cleanSymbols scarta lettere, cifre, spazi e duplicati", () => {
+  assert.equal(cleanSymbols("!a 1!@#\t#è"), "!@#");
+  assert.equal(cleanSymbols(""), "");
+  assert.equal(cleanSymbols(undefined), "");
+});
+
+test("simboli personalizzati sostituiscono quelli predefiniti", () => {
+  for (let i = 0; i < 100; i++) {
+    const pw = generatePassword({ length: 40, customSymbols: "!#" });
+    assert.match(pw, /^[A-Za-z0-9!#]+$/);
+    assert.match(pw, /[!#]/);
+  }
+});
+
+test("simboli personalizzati vuoti o non validi usano i predefiniti", () => {
+  const pw = generatePassword({ length: 60, lower: false, upper: false, digits: false, customSymbols: "abc" });
+  assert.ok([...pw].every((c) => CHARSETS.symbols.includes(c)));
 });

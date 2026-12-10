@@ -40,6 +40,8 @@ export const MESSAGES = {
   lower: ["Minuscole (a-z)", "Lowercase (a-z)"],
   digits: ["Numeri (0-9)", "Numbers (0-9)"],
   symbols: ["Simboli (!@#...)", "Symbols (!@#...)"],
+  customSymbolsPlaceholder: ["Solo questi simboli (vuoto = tutti)", "Only these symbols (empty = all)"],
+  customSymbolsHint: ["Usa solo questi simboli, utile per siti con restrizioni", "Use only these symbols, useful for sites with restrictions"],
   excludeAmbiguous: ["Escludi caratteri ambigui (Il1O0)", "Exclude ambiguous characters (Il1O0)"],
 
   strength0: ["Debole", "Weak"],

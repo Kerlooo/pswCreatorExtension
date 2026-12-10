@@ -1,0 +1,13 @@
+{
+  "name": "psw-creator-extension",
+  "version": "0.1.0",
+  "description": "Estensione browser per generare password sicure",
+  "author": "kerlo",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "icons": "node scripts/make-icons.js"
+  }
+}

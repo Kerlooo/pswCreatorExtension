@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Psw Creator",
+  "version": "0.1.0",
+  "description": "Genera password sicure con un click.",
+  "author": "kerlo",
+  "permissions": ["storage", "clipboardWrite"],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Genera password",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "psw-creator@kerlo",
+      "strict_min_version": "115.0"
+    }
+  }
+}

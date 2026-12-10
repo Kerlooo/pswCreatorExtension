@@ -14,7 +14,8 @@
     "serve": "node scripts/dev-server.js",
     "start": "web-ext run",
     "icons": "node scripts/make-icons.js",
-    "i18n": "node scripts/build-locales.js"
+    "i18n": "node scripts/build-locales.js",
+    "screenshots": "node scripts/screenshots.js"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

@@ -1,0 +1,117 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Showcase</title>
+<!-- Scene per gli screenshot degli store (1280x800). Generate da scripts/screenshots.js. -->
+<style>
+  body {
+    margin: 0;
+    width: 1280px;
+    height: 800px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 72px;
+    padding: 0 110px;
+    box-sizing: border-box;
+    background: #eef1f8;
+    font-family: system-ui, sans-serif;
+    color: #1c1f24;
+  }
+  h1 { margin: 0 0 16px; font-size: 44px; line-height: 1.15; }
+  p { margin: 0; font-size: 22px; line-height: 1.5; color: #4b5563; }
+  .frame {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 20px 50px rgb(20 30 60 / 0.18);
+  }
+  iframe { display: block; border: 0; width: 340px; }
+  .wide iframe { width: 640px; }
+</style>
+</head>
+<body>
+  <div>
+    <h1 id="title"></h1>
+    <p id="text"></p>
+  </div>
+  <div class="frame" id="frame-box"><iframe id="frame"></iframe></div>
+  <img src="/__wait?page=showcase" alt="" hidden>
+  <script type="module">
+    import { createChromeMock, loadWithMock, until } from "../test/browser/chrome-mock.js";
+
+    const params = new URLSearchParams(location.search);
+    const scene = params.get("scene") ?? "password";
+    const lang = params.get("lang") ?? "it";
+
+    const TEXT = {
+      password: {
+        it: ["Password sicure con un click", "Lunghezza, simboli e caratteri ambigui sotto controllo. Casualità crittografica, nessun dato inviato."],
+        en: ["Strong passwords in one click", "Control length, symbols and ambiguous characters. Cryptographic randomness, no data sent."],
+      },
+      passphrase: {
+        it: ["Passphrase facili da ricordare", "Parole casuali in italiano o inglese, con separatore e numero a scelta. Anche PIN numerici."],
+        en: ["Passphrases you can remember", "Random words in English or Italian, with your choice of separator and number. Numeric PINs too."],
+      },
+      check: {
+        it: ["Scopri quanto è debole una password", "Riconosce password comuni, nomi, anni e sequenze. Controllo facoltativo nei data breach con k-anonymity."],
+        en: ["See how weak a password really is", "Spots common passwords, names, years and sequences. Optional data breach check with k-anonymity."],
+      },
+      options: {
+        it: ["Profili, cronologia e appunti", "Salva le configurazioni per banca o Wi-Fi, svuota gli appunti in automatico, cronologia solo in memoria."],
+        en: ["Profiles, history and clipboard", "Save setups for your bank or Wi-Fi, clear the clipboard automatically, memory-only history."],
+      },
+    };
+
+    const [title, text] = TEXT[scene][lang];
+    document.getElementById("title").textContent = title;
+    document.getElementById("text").textContent = text;
+    document.documentElement.lang = lang;
+
+    const profiles = [
+      { id: "1", name: lang === "it" ? "Banca" : "Bank", mode: "password", password: { length: 16, symbols: false } },
+      { id: "2", name: "Wi-Fi", mode: "passphrase", passphrase: { words: 5 } },
+      { id: "3", name: lang === "it" ? "Carta" : "Card", mode: "pin", pin: { length: 6 } },
+    ];
+    const settings = {
+      mode: scene === "passphrase" ? "passphrase" : "password",
+      password: { length: 20 },
+      passphrase: { words: 5, language: lang },
+      historyEnabled: true,
+      clipboardClearSeconds: 60,
+      profiles,
+    };
+    const mock = createChromeMock({ settings });
+    const manifest = await (await fetch("../manifest.json")).json();
+    mock.runtime.getManifest = () => manifest;
+    if (scene === "check") mock.permissions.granted.add("https://api.pwnedpasswords.com/*");
+
+    const iframe = document.getElementById("frame");
+    const page = scene === "options" ? "../src/options/options.html" : "../src/popup/popup.html";
+    if (scene === "options") document.getElementById("frame-box").classList.add("wide");
+
+    const win = await loadWithMock(iframe, page, mock, lang);
+    const doc = win.document;
+    if (scene === "options") {
+      await until(() => doc.getElementById("profile-list")?.children.length === 3);
+      doc.getElementById("shortcuts").remove();
+      doc.querySelector("footer").remove();
+      doc.querySelector("main").style.paddingBottom = "16px";
+    } else {
+      await until(() => doc.getElementById("password")?.textContent);
+    }
+    if (scene === "check") {
+      doc.querySelector('[data-view="check"]').click();
+      const input = doc.getElementById("check-input");
+      input.type = "text";
+      input.value = "Juventus2024!";
+      input.dispatchEvent(new win.Event("input", { bubbles: true }));
+      input.blur();
+    }
+    doc.activeElement?.blur();
+    iframe.style.height = `${doc.documentElement.scrollHeight}px`;
+    await fetch("/__report", { method: "POST", body: JSON.stringify({ page: "showcase", results: [] }) });
+  </script>
+</body>
+</html>

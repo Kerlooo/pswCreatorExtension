@@ -1,0 +1,38 @@
+name: Segnala un problema
+description: Qualcosa non funziona come dovrebbe
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Non incollare password reali. Per vulnerabilità di sicurezza usa invece la scheda Security (vedi SECURITY.md).
+  - type: input
+    id: browser
+    attributes:
+      label: Browser e versione
+      placeholder: es. Firefox 146, Chrome 143
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versione dell'estensione
+      description: In fondo alla pagina impostazioni
+      placeholder: es. 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Cosa hai fatto
+      placeholder: |
+        1. Apri il popup
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Cosa ti aspettavi e cosa è successo
+    validations:
+      required: true

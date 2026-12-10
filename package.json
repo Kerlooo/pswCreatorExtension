@@ -4,6 +4,17 @@
   "description": "Estensione browser per generare password sicure",
   "author": "kerlo",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kerlooo/pswCreatorExtension.git"
+  },
+  "homepage": "https://github.com/Kerlooo/pswCreatorExtension#readme",
+  "bugs": {
+    "url": "https://github.com/Kerlooo/pswCreatorExtension/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "private": true,
   "type": "module",
   "scripts": {

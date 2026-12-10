@@ -24,6 +24,17 @@ Guida passo passo. Questi passaggi richiedono i tuoi account e non sono automati
    - dopo 1 minuto gli appunti si svuotano (se non hai copiato altro)
    - impostazioni: profili, cronologia, attivazione del controllo data breach
 
+## 0b. Release su GitHub
+
+Dopo il push del tag della versione, il workflow `.github/workflows/release.yml` crea da solo la release con zip e xpi allegati:
+
+```sh
+git tag -a v1.0.1 -m "Psw Creator 1.0.1"
+git push origin v1.0.1
+```
+
+Il tag deve corrispondere alla versione in `manifest.json`, altrimenti il workflow si ferma. Aggiorna anche `CHANGELOG.md`.
+
 ## 1. Privacy policy pubblica
 
 Gli store chiedono un URL. La strada più semplice: pubblica il repository su GitHub e usa il link a `PRIVACY.md`, oppure attiva GitHub Pages.

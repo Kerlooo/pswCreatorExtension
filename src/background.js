@@ -4,6 +4,7 @@ import { fillField } from "./lib/fill.js";
 import { t } from "./lib/i18n.js";
 import { readClipboard, writeClipboard } from "./lib/clipboard-bg.js";
 import { ALARM_NAME, runClear, scheduleClear } from "./lib/autoclear.js";
+import { recordHistory } from "./lib/history.js";
 
 const MENU_FILL = "fill-password";
 
@@ -22,11 +23,12 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   const settings = await loadSettings();
   const { value } = generate(settings);
   try {
-    await chrome.scripting.executeScript({
+    const [injection] = await chrome.scripting.executeScript({
       target: { tabId: tab.id, frameIds: [info.frameId ?? 0] },
       func: fillField,
       args: [value],
     });
+    if (injection?.result) await recordHistory(settings, value, "fill");
   } catch (err) {
     // Pagine protette (store, pagine interne del browser) non accettano script.
     console.warn("inserimento non riuscito:", err);
@@ -60,6 +62,7 @@ chrome.commands.onCommand.addListener(async (command) => {
     const { value } = generate(settings);
     if (!(await writeClipboard(value))) throw new Error("scrittura non riuscita");
     await scheduleClear(value, settings.clipboardClearSeconds);
+    await recordHistory(settings, value, "shortcut");
     flashBadge("OK", "#2e8b57");
   } catch (err) {
     console.warn("copia da scorciatoia non riuscita:", err);

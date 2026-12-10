@@ -3,6 +3,7 @@ import { loadSettings, saveSettings, normalizeSettings, STORAGE_KEY } from "../l
 import { bindForm, writeForm } from "../ui/bind.js";
 import { deleteProfile, renameProfile } from "../lib/profiles.js";
 import { hibpEnabled, hibpPermissions } from "../lib/hibp.js";
+import { clearHistory } from "../lib/history.js";
 
 const $ = (id) => document.getElementById(id);
 const isFirefox = typeof browser !== "undefined";
@@ -114,7 +115,11 @@ async function init() {
   applyI18n();
   settings = await loadSettings();
   writeForm(document, settings);
-  bindForm(document, settings, saveSettings);
+  bindForm(document, settings, (s) => {
+    // Disattivando la cronologia si cancella subito quella esistente.
+    if (!s.historyEnabled) clearHistory();
+    saveSettings(s);
+  });
   renderProfiles();
 
   try {

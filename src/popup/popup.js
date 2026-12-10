@@ -6,6 +6,7 @@ import { bindForm, writeForm } from "../ui/bind.js";
 import { applyProfile, matchingProfile, upsertProfile } from "../lib/profiles.js";
 import { analyzePassword } from "../lib/strength.js";
 import { hibpEnabled, pwnedCount } from "../lib/hibp.js";
+import { clearHistory, loadHistory, recordHistory } from "../lib/history.js";
 
 const STRENGTH_COLORS = ["--s0", "--s1", "--s2", "--s3", "--s4"];
 
@@ -85,6 +86,53 @@ function showView(name) {
     panel.hidden = panel.dataset.panel !== name;
   }
   if (name === "check") $("check-input").focus();
+  if (name === "history") renderHistory();
+}
+
+let historyRevealed = false;
+
+async function renderHistory() {
+  const entries = await loadHistory();
+  const time = new Intl.DateTimeFormat(t("langCode"), { hour: "2-digit", minute: "2-digit" });
+  $("history-list").replaceChildren(...entries.map((entry) => {
+    const li = document.createElement("li");
+    const value = document.createElement("span");
+    value.className = "value";
+    value.textContent = historyRevealed ? entry.value : "\u2022".repeat(Math.min(entry.value.length, 16));
+    value.title = historyRevealed ? entry.value : "";
+    const when = document.createElement("span");
+    when.className = "time";
+    when.textContent = time.format(entry.time);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = t("copy");
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(entry.value);
+        button.textContent = t("copied");
+        notifyCopied(entry.value);
+      } catch {
+        button.textContent = "!";
+      }
+    });
+    li.append(value, when, button);
+    return li;
+  }));
+  $("history-empty").hidden = entries.length > 0;
+  $("history-clear").hidden = entries.length === 0;
+}
+
+function setupHistory() {
+  $("open-history").hidden = !settings.historyEnabled;
+  $("history-reveal").addEventListener("click", () => {
+    historyRevealed = !historyRevealed;
+    $("history-reveal").setAttribute("aria-pressed", String(historyRevealed));
+    renderHistory();
+  });
+  $("history-clear").addEventListener("click", async () => {
+    await clearHistory();
+    renderHistory();
+  });
 }
 
 function setBreachResult(text = "", kind = "") {
@@ -190,6 +238,7 @@ async function copy() {
     await navigator.clipboard.writeText(current);
     el.copy.textContent = t("copied");
     notifyCopied(current);
+    recordHistory(settings, current, "copy");
   } catch {
     selectValue();
     el.copy.textContent = t("copyFailed");
@@ -263,6 +312,7 @@ async function init() {
   setupProfiles();
   setupCheck();
   setupBreach();
+  setupHistory();
   generate();
   const view = new URLSearchParams(location.search).get("view");
   if (view) showView(view);

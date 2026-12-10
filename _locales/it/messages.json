@@ -331,6 +331,24 @@
   "breachError": {
     "message": "Controllo non riuscito, riprova più tardi."
   },
+  "historyTitle": {
+    "message": "Cronologia"
+  },
+  "historyEnable": {
+    "message": "Cronologia delle ultime 10 password"
+  },
+  "historyHint": {
+    "message": "Solo in memoria: viene cancellata alla chiusura del browser o disattivandola."
+  },
+  "historyEmpty": {
+    "message": "Nessuna password nella cronologia."
+  },
+  "historyNote": {
+    "message": "Le password copiate o inserite restano qui fino alla chiusura del browser."
+  },
+  "historyClear": {
+    "message": "Cancella cronologia"
+  },
   "errLength": {
     "message": "La lunghezza deve essere tra $P1$ e $P2$",
     "placeholders": {

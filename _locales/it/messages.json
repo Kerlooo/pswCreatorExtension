@@ -290,6 +290,47 @@
   "warnOneClass": {
     "message": "Usa un solo tipo di carattere"
   },
+  "sectionBreach": {
+    "message": "Controllo data breach"
+  },
+  "breachHint": {
+    "message": "Permette di verificare se una password compare in data breach noti tramite Have I Been Pwned. Viene inviato solo l'inizio (5 caratteri) dell'hash SHA-1 della password: né la password né l'hash completo lasciano il dispositivo. Il controllo parte solo quando premi il pulsante."
+  },
+  "breachOn": {
+    "message": "Attivo"
+  },
+  "breachOff": {
+    "message": "Disattivato"
+  },
+  "enable": {
+    "message": "Attiva"
+  },
+  "disable": {
+    "message": "Disattiva"
+  },
+  "breachCheck": {
+    "message": "Controlla nei data breach"
+  },
+  "breachSetup": {
+    "message": "Attiva il controllo data breach nelle impostazioni"
+  },
+  "breachChecking": {
+    "message": "Controllo in corso..."
+  },
+  "breachFound": {
+    "message": "Trovata in $P1$ data breach: non usarla.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "breachNotFound": {
+    "message": "Non trovata nei data breach noti."
+  },
+  "breachError": {
+    "message": "Controllo non riuscito, riprova più tardi."
+  },
   "errLength": {
     "message": "La lunghezza deve essere tra $P1$ e $P2$",
     "placeholders": {

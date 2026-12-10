@@ -107,6 +107,25 @@ export const MESSAGES = {
   warnShort: ["È troppo corta: usa almeno 12 caratteri", "Too short: use at least 12 characters"],
   warnOneClass: ["Usa un solo tipo di carattere", "Uses only one type of character"],
 
+  sectionBreach: ["Controllo data breach", "Data breach check"],
+  breachHint: [
+    "Permette di verificare se una password compare in data breach noti tramite Have I Been Pwned. Viene inviato solo l'inizio (5 caratteri) dell'hash SHA-1 della password: né la password né l'hash completo lasciano il dispositivo. Il controllo parte solo quando premi il pulsante.",
+    "Lets you check whether a password appears in known data breaches using Have I Been Pwned. Only the first 5 characters of the password's SHA-1 hash are sent: neither the password nor the full hash leave your device. The check runs only when you press the button.",
+  ],
+  breachOn: ["Attivo", "Enabled"],
+  breachOff: ["Disattivato", "Disabled"],
+  enable: ["Attiva", "Enable"],
+  disable: ["Disattiva", "Disable"],
+  breachCheck: ["Controlla nei data breach", "Check in data breaches"],
+  breachSetup: ["Attiva il controllo data breach nelle impostazioni", "Enable the data breach check in settings"],
+  breachChecking: ["Controllo in corso...", "Checking..."],
+  breachFound: [
+    "Trovata in $1 data breach: non usarla.",
+    "Found in $1 data breaches: do not use it.",
+  ],
+  breachNotFound: ["Non trovata nei data breach noti.", "Not found in known data breaches."],
+  breachError: ["Controllo non riuscito, riprova più tardi.", "Check failed, try again later."],
+
   errLength: ["La lunghezza deve essere tra $1 e $2", "Length must be between $1 and $2"],
   errNoCharset: ["Seleziona almeno un set di caratteri", "Select at least one character set"],
 };

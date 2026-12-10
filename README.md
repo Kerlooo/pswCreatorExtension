@@ -4,7 +4,8 @@ Estensione browser (Manifest V3) per generare password sicure. Funziona su Chrom
 
 ## Funzionalità
 
-- Lunghezza da 4 a 128 caratteri
+- Lunghezza da 4 a 128 caratteri, con preset rapidi 12 / 16 / 24 / 32
+- Anteprima con numeri e simboli colorati
 - Set selezionabili: maiuscole, minuscole, numeri, simboli
 - Esclusione dei caratteri ambigui (`I l 1 O 0 o`)
 - Almeno un carattere per ogni set selezionato

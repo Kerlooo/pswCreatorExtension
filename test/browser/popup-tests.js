@@ -1,5 +1,7 @@
 // Test di interazione del popup, eseguiti dentro un iframe da popup.html.
-export function runPopupTests(win) {
+import { until } from "./chrome-mock.js";
+
+export async function runPopupTests(win, mock) {
   const doc = win.document;
   const $ = (id) => doc.getElementById(id);
   const results = [];
@@ -79,6 +81,27 @@ export function runPopupTests(win) {
   check("mostra la password", $("check-input").type === "text");
   click(doc.querySelector('[data-panel="check"] [data-view="generate"]'));
   check("torna al generatore", !doc.querySelector('[data-panel="generate"]').hidden);
+
+  // Copia e cronologia
+  click($("copy"));
+  await until(() => mock.clipboard !== "");
+  check("copia negli appunti", mock.clipboard === value());
+  await until(() => mock.sent.length > 0).catch(() => {});
+  check("avvisa il background per lo svuotamento", mock.sent.some((m) => m.type === "copied"));
+  await until(() => mock.session.history?.length === 1);
+  check("registra nella cronologia", mock.session.history[0].value === value());
+
+  check("icona cronologia visibile se attiva", !$("open-history").hidden);
+  click($("open-history"));
+  await until(() => $("history-list").children.length === 1);
+  const item = $("history-list").children[0];
+  check("voce mascherata", !item.textContent.includes(mock.session.history[0].value.slice(0, 8)));
+  click($("history-reveal"));
+  await until(() => $("history-list").children[0]?.textContent.includes(mock.session.history[0].value));
+  check("mostra le password", true);
+  click($("history-clear"));
+  await until(() => $("history-list").children.length === 0);
+  check("cancella la cronologia", !mock.session.history && !$("history-empty").hidden);
 
   return results;
 }

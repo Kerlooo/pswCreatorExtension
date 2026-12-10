@@ -1,8 +1,8 @@
 // Finta API chrome.* per testare le pagine dell'estensione in un normale tab.
 // Non definisce chrome.i18n, così le pagine usano le traduzioni da _locales.
-export function createChromeMock(initial = {}) {
+export function createChromeMock(initial = {}, initialSession = {}) {
   const data = structuredClone(initial);
-  const session = {};
+  const session = structuredClone(initialSession);
   const listeners = [];
   const area = (store, name) => ({
     async get(keys) {
@@ -23,7 +23,9 @@ export function createChromeMock(initial = {}) {
   });
   return {
     data,
+    session,
     sent: [],
+    clipboard: "",
     storage: {
       local: area(data, "local"),
       session: area(session, "session"),
@@ -71,6 +73,14 @@ export async function loadWithMock(iframe, url, mock, lang = "it") {
   win.chrome = mock;
   // L'iframe è about:blank, quindi ?lang= non arriva: si forza navigator.language.
   Object.defineProperty(win.navigator, "language", { get: () => lang });
+  // Appunti finti: in headless quelli veri richiedono un gesto dell'utente.
+  Object.defineProperty(win.navigator, "clipboard", {
+    value: {
+      writeText: async (text) => {
+        mock.clipboard = text;
+      },
+    },
+  });
   const base = new URL(url, location.href).href;
   win.document.open();
   win.document.write(html.replace("<head>", `<head><base href="${base}">`));

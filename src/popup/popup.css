@@ -82,3 +82,11 @@ select { padding: 4px 6px; }
 .link { border: 0; background: none; padding: 0; color: var(--accent); text-align: left; text-decoration: underline; }
 .result-bad { color: var(--s0); font-weight: 600; }
 .result-good { color: var(--s4); font-weight: 600; }
+
+.push { margin-left: auto; }
+.history { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 300px; overflow-y: auto; }
+.history li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; }
+.history .value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 13px ui-monospace, monospace; }
+.history .time { font-size: 11px; color: var(--muted); }
+.history button { padding: 3px 8px; font-size: 12px; }
+#history-clear { padding: 8px; }

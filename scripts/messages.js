@@ -126,6 +126,19 @@ export const MESSAGES = {
   breachNotFound: ["Non trovata nei data breach noti.", "Not found in known data breaches."],
   breachError: ["Controllo non riuscito, riprova più tardi.", "Check failed, try again later."],
 
+  historyTitle: ["Cronologia", "History"],
+  historyEnable: ["Cronologia delle ultime 10 password", "History of the last 10 passwords"],
+  historyHint: [
+    "Solo in memoria: viene cancellata alla chiusura del browser o disattivandola.",
+    "Memory only: cleared when the browser closes or when you turn it off.",
+  ],
+  historyEmpty: ["Nessuna password nella cronologia.", "No passwords in history."],
+  historyNote: [
+    "Le password copiate o inserite restano qui fino alla chiusura del browser.",
+    "Copied or filled passwords stay here until the browser closes.",
+  ],
+  historyClear: ["Cancella cronologia", "Clear history"],
+
   errLength: ["La lunghezza deve essere tra $1 e $2", "Length must be between $1 and $2"],
   errNoCharset: ["Seleziona almeno un set di caratteri", "Select at least one character set"],
 };

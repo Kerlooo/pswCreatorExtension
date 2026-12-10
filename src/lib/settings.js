@@ -13,6 +13,8 @@ export const DEFAULT_SETTINGS = {
   pin: { ...DEFAULT_PIN },
   // Secondi dopo cui svuotare gli appunti (0 = mai).
   clipboardClearSeconds: 60,
+  // Cronologia delle ultime password in storage.session (vedi history.js).
+  historyEnabled: false,
   // [{ id, name, mode, password, passphrase, pin }]
   profiles: [],
 };

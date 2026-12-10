@@ -32,7 +32,7 @@
 ## v0.5 - Controllo e sicurezza
 
 - [x] Verifica della forza di una password inserita dall'utente
-- [ ] Controllo opzionale su Have I Been Pwned via k-anonymity (solo prefisso SHA-1)
+- [x] Controllo opzionale su Have I Been Pwned via k-anonymity (solo prefisso SHA-1)
 - [ ] Cronologia delle ultime password solo in `storage.session`, disattivata di default
 
 ## v1.0 - Pubblicazione

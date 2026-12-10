@@ -35,7 +35,10 @@ export function generatePassword(opts = {}) {
   const options = { ...DEFAULT_OPTIONS, ...opts };
   const length = Math.trunc(options.length);
   if (!(length >= MIN_LENGTH && length <= MAX_LENGTH)) {
-    throw new GeneratorError("errLength", `lunghezza deve essere tra ${MIN_LENGTH} e ${MAX_LENGTH}`);
+    throw new GeneratorError("errLength", `lunghezza deve essere tra ${MIN_LENGTH} e ${MAX_LENGTH}`, [
+      MIN_LENGTH,
+      MAX_LENGTH,
+    ]);
   }
   const sets = activeSets(options);
   if (sets.length === 0) {

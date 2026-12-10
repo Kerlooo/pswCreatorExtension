@@ -17,7 +17,9 @@ La casualità viene da `crypto.getRandomValues` con rejection sampling, quindi s
 ## Stack
 
 - JavaScript vanilla con ES modules, nessun build step
-- Test con `node:test`, nessuna dipendenza
+- Test con `node:test`
+- eslint e web-ext (Mozilla) per lint, build e avvio in sviluppo
+- CI con GitHub Actions
 
 ## Struttura
 
@@ -48,7 +50,11 @@ Dopo una modifica al codice basta ricaricare l'estensione dalla stessa pagina.
 ## Comandi
 
 ```sh
+npm install     # installa gli strumenti di sviluppo (una volta sola)
 npm test        # esegue i test
+npm run lint    # controlla il codice (eslint + web-ext lint)
+npm run build   # crea dist/*-chrome.zip e dist/*-firefox.xpi
+npm start       # apre Firefox con l'estensione caricata
 npm run icons   # rigenera le icone
 ```
 

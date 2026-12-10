@@ -37,7 +37,7 @@
 
 ## v1.0 - Pubblicazione
 
-- [ ] Script di build zip/xpi con `web-ext`
-- [ ] CI con GitHub Actions (test e lint)
+- [x] Script di build zip/xpi con `web-ext`
+- [x] CI con GitHub Actions (test e lint)
 - [ ] Pubblicazione su Chrome Web Store e addons.mozilla.org
 - [ ] Privacy policy, screenshot e descrizione per gli store
